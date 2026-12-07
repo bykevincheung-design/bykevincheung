@@ -245,7 +245,9 @@
   var loop = box.querySelector('video.cine-loop');
   var scrim = document.createElement('div');
   scrim.className = 'theatre-scrim';
-  document.body.appendChild(scrim);
+  // On phones the page sits in its own layer (.page, for the slide-out menu), so the dark scrim has to live
+  // inside it too, otherwise it covers the film as well as the page
+  (document.querySelector('.page') || document.body).appendChild(scrim);
   var ifr = null, on = false, y0 = null, sized = false, s = 1, timer = null, isVimeo = /vimeo/.test(box.dataset.play);
 
   function send(msg) { if (ifr && ifr.contentWindow) ifr.contentWindow.postMessage(JSON.stringify(msg), '*'); }
