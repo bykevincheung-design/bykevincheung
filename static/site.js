@@ -46,6 +46,22 @@
       try { v.currentTime = start(); } catch (e) {}
     });
   });
+  // Load each clip (and park it on its first frame) as its tile comes near the screen,
+  // so hovering starts the picture moving straight away instead of waiting for the download.
+  var save = navigator.connection && navigator.connection.saveData;
+  if (save || !('IntersectionObserver' in window)) return;
+  function warm(v) {
+    if (v.dataset.warm) return; v.dataset.warm = '1';
+    v.preload = 'auto';
+    var park = function () { var s = parseFloat(v.dataset.s); if (s && v.paused) { try { v.currentTime = s; } catch (e) {} } };
+    if (v.readyState >= 1) park(); else { v.addEventListener('loadedmetadata', park, { once: true }); v.load(); }
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { warm(e.target.querySelector('video')); io.unobserve(e.target); } });
+  }, { rootMargin: '400px 0px' });
+  addEventListener('load', function () {
+    document.querySelectorAll('.tile').forEach(function (t) { if (t.querySelector('video')) io.observe(t); });
+  });
 })();
 
 // Credits filter
@@ -215,69 +231,108 @@
   requestAnimationFrame(raf);
 })();
 
-// Theatre mode: click the film cover, the page dims, the film grows a little and plays.
+// Theatre mode: click the film cover, the page dims, the film grows and plays.
 // Scroll away, press Esc or click the dark area to bring the page back (the film pauses).
+// The grow is animated with a transform, then the player is set to its real size, so Vimeo/YouTube draw
+// the film sharp at full size instead of the browser stretching every frame.
+// The cover (still, silent loop and Play label) stays until the film is actually playing, then fades away,
+// and the silent loop stops so only one video is being decoded.
 (function () {
   var box = document.querySelector('.film-cinema');
   if (!box) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cover = box.querySelector('.cine-cover');
-  var head = document.querySelector('.job-head');
+  var loop = box.querySelector('video.cine-loop');
   var scrim = document.createElement('div');
   scrim.className = 'theatre-scrim';
   document.body.appendChild(scrim);
-  var ifr = null, on = false, y0 = null, isVimeo = /vimeo/.test(box.dataset.play);
+  var ifr = null, on = false, y0 = null, sized = false, s = 1, timer = null, isVimeo = /vimeo/.test(box.dataset.play);
 
   function send(msg) { if (ifr && ifr.contentWindow) ifr.contentWindow.postMessage(JSON.stringify(msg), '*'); }
   function pause() { if (isVimeo) send({ method: 'pause' }); else send({ event: 'command', func: 'pauseVideo', args: [] }); }
+  function showFilm() {
+    if (box.classList.contains('playing')) return;
+    box.classList.remove('loading'); box.classList.add('playing');
+    if (loop) loop.pause();
+  }
 
-  function size() {
-    box.style.transform = 'none';
+  function clearSize() { box.style.width = box.style.marginLeft = box.style.marginRight = ''; sized = false; }
+  function measure() {
+    clearSize(); box.style.transform = 'none';
     var r = box.getBoundingClientRect();
-    var s = Math.min((innerWidth - 48) / r.width, (innerHeight - 96) / r.height);
-    return { s: Math.max(1, s), h: r.height };
+    s = Math.max(1, Math.min((innerWidth - 48) / r.width, (innerHeight - 96) / r.height));
+    return r;
+  }
+  function setRealSize(r) {   // same footprint as scale(s) from the top centre, but at real size
+    var extra = r.width * (s - 1) / 2;
+    box.classList.remove('theatre-anim');
+    box.style.width = (r.width * s) + 'px';
+    box.style.marginLeft = box.style.marginRight = (-extra) + 'px';
+    box.style.transform = 'none';
+    sized = true;
   }
   function enter() {
     if (on) return; on = true; y0 = null;
-    var m = size();
+    var r = measure();
+    box.style.transform = '';
+    window.dispatchEvent(new Event('scroll'));   // put the scroll scale back for a clean start
+    box.offsetWidth;
     document.body.classList.add('theatre');
     box.classList.add('theatre-anim');
     box.style.borderRadius = '0px';
-    box.style.transform = 'scale(' + m.s.toFixed(4) + ')';
-    var top = box.getBoundingClientRect().top + scrollY;
-    var target = top - Math.max(0, (innerHeight - m.h * m.s) / 2);
-    if (window.lenis) window.lenis.scrollTo(target, { duration: reduce ? 0 : 1.1, onComplete: settle });
+    box.style.transform = 'scale(' + s.toFixed(4) + ')';
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (on) setRealSize(r); }, reduce ? 0 : 920);
+    var top = r.top + scrollY;
+    var target = top - Math.max(0, (innerHeight - r.height * s) / 2);
+    if (window.lenis) window.lenis.scrollTo(target, { duration: reduce ? 0 : 1, onComplete: settle });
     else { scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' }); setTimeout(settle, reduce ? 0 : 900); }
     function settle() { y0 = scrollY; }
   }
   function leave() {
     if (!on) return; on = false; y0 = null;
+    clearTimeout(timer);
     pause();
+    if (sized) {   // swap back to the scaled version in the same frame (looks identical), then animate down
+      clearSize();
+      box.style.transform = 'scale(' + s.toFixed(4) + ')';
+      box.offsetWidth;
+    }
+    box.classList.add('theatre-anim');
     document.body.classList.remove('theatre');
     box.style.transform = ''; box.style.borderRadius = '';
     window.dispatchEvent(new Event('scroll'));
     setTimeout(function () { if (!on) box.classList.remove('theatre-anim'); }, 900);
   }
   cover.addEventListener('click', function () {
+    if (ifr) { enter(); return; }
+    box.classList.add('loading');
     ifr = document.createElement('iframe');
     ifr.src = box.dataset.play; ifr.title = 'Film';
     ifr.allow = 'autoplay; fullscreen; picture-in-picture'; ifr.setAttribute('allowfullscreen', '');
     ifr.addEventListener('load', function () {
-      box.classList.add('playing');
-      if (isVimeo) send({ method: 'addEventListener', value: 'play' });
+      if (isVimeo) { send({ method: 'addEventListener', value: 'play' }); send({ method: 'addEventListener', value: 'playProgress' }); }
+      else send({ event: 'listening', id: 1, channel: 'widget' });
+      setTimeout(showFilm, 2500);   // if the browser blocks autoplay, still show the player so its play button can be pressed
     });
     box.appendChild(ifr);
     enter();
   });
-  // Pressing play again in the Vimeo player brings theatre mode back
+  // The film is really playing: fade the cover away. Pressing play again in the player brings theatre mode back.
   addEventListener('message', function (ev) {
     if (!ifr || ev.source !== ifr.contentWindow) return;
-    try { var d = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data; if (d && d.event === 'play') enter(); } catch (x) {}
+    var d; try { d = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data; } catch (x) { return; }
+    if (!d) return;
+    var playing = d.event === 'play' || d.event === 'playProgress' ||
+      (d.event === 'onStateChange' && d.info === 1) || (d.event === 'infoDelivery' && d.info && d.info.playerState === 1);
+    if (!playing) return;
+    showFilm();
+    if (d.event === 'play' || d.event === 'onStateChange') enter();
   });
   addEventListener('scroll', function () { if (on && y0 !== null && Math.abs(scrollY - y0) > 140) leave(); }, { passive: true });
   addEventListener('keydown', function (ev) { if (ev.key === 'Escape') leave(); });
   scrim.addEventListener('click', leave);
-  addEventListener('resize', function () { if (on) { var m = size(); box.style.transform = 'scale(' + m.s.toFixed(4) + ')'; } });
+  addEventListener('resize', function () { if (on) { var r = measure(); setRealSize(r); } });
 })();
 
 // Work categories: tiles leaving fade out, the rest glide to their new spots, new ones fade up

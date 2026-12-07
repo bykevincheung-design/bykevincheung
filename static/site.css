@@ -273,7 +273,10 @@ html.lenis { scroll-behavior: auto; }
 
 .film-cinema iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 1; opacity: 0; transition: opacity .6s .2s; }
 .film-cinema.playing iframe { opacity: 1; }
-.film-cinema.playing .cine-cover { pointer-events: none; }
+.film-cinema.playing .cine-cover { pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+.film-cinema.loading .cine-play { opacity: .55; transition: opacity .3s; }
+.film-cinema.loading .cine-dot { animation: cine-wait 1.2s ease-in-out infinite; }
+@keyframes cine-wait { 50% { transform: scale(1.12); } }
 .film.theatre-anim { transition: transform .9s cubic-bezier(.65,0,.2,1), border-radius .9s; }
 .theatre-scrim { position: fixed; inset: 0; z-index: 20; background: #070707; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
 body.theatre .theatre-scrim { opacity: .94; pointer-events: auto; cursor: zoom-out; }
