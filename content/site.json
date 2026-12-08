@@ -103,6 +103,39 @@
       ]
     },
     {
+      "id": "lucozade-aj",
+      "year": "2026",
+      "client": "Lucozade",
+      "project": "Fuelling AJ’s Fight",
+      "director": "Shamil Tanna",
+      "director_label": "Photographer",
+      "production": "Sticker Studios",
+      "producer": "Sam Page-Jones",
+      "role": "Production Manager",
+      "type": "Commercial",
+      "about": "Key visuals for Lucozade with Anthony Joshua, shot ahead of his fight with Tyson Fury and marking ten years of Lucozade in his corner. Agency: Dark Horses.",
+      "film": "",
+      "gallery": [
+        {
+          "src": "1.jpg",
+          "shape": "portrait"
+        },
+        {
+          "src": "4.jpg",
+          "shape": "landscape"
+        },
+        {
+          "src": "2.jpg",
+          "shape": "landscape"
+        },
+        {
+          "src": "3.jpg",
+          "shape": "landscape"
+        }
+      ],
+      "preview": false
+    },
+    {
       "id": "jaeger-lecoultre",
       "year": "2026",
       "client": "Jaeger‑LeCoultre",
