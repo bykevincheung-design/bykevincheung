@@ -59,8 +59,16 @@
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { warm(e.target.querySelector('video')); io.unobserve(e.target); } });
   }, { rootMargin: '400px 0px' });
-  addEventListener('load', function () {
+  // Let the showreel have the connection first: hover clips start loading once it can play through (or after 4s)
+  function observe() {
+    if (observe.done) return; observe.done = true;
     document.querySelectorAll('.tile').forEach(function (t) { if (t.querySelector('video')) io.observe(t); });
+  }
+  addEventListener('load', function () {
+    var reel = document.querySelector('video.reel-v');
+    if (!reel || reel.readyState >= 4) return observe();
+    reel.addEventListener('canplaythrough', observe, { once: true });
+    setTimeout(observe, 4000);
   });
 })();
 

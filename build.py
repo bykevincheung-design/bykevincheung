@@ -346,7 +346,9 @@ def build_home():
 <link rel="preload" as="image" href="/static/reel/poster-m.jpg" media="(max-width: 700px)" fetchpriority="high">
 <link rel="preload" as="image" href="/static/reel/poster.jpg" media="(min-width: 701px)" fetchpriority="high">
 <video class="reel-v" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+<source src="/static/reel/reel-600x750-av1.mp4" type='video/mp4; codecs="av01.0.04M.08"' media="(max-width: 700px)">
 <source src="/static/reel/reel-600x750.mp4" type="video/mp4" media="(max-width: 700px)">
+<source src="/static/reel/reel-1280-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
 <source src="/static/reel/reel-1280.mp4" type="video/mp4">
 </video>
 <script>(function(v){{v.poster=matchMedia('(max-width: 700px)').matches?'/static/reel/poster-m.jpg':'/static/reel/poster.jpg';}})(document.currentScript.previousElementSibling);</script>

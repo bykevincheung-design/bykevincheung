@@ -34,3 +34,9 @@
   for = "/static/reel/*"
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"
+
+# CV: always the latest PDF at bykevincheung.com/cv (swap static/cv/Kevin-Cheung-CV.pdf to update)
+[[redirects]]
+  from = "/cv"
+  to = "/static/cv/Kevin-Cheung-CV.pdf"
+  status = 200
