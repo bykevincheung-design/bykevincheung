@@ -69,7 +69,14 @@
       ],
       "preview": false,
       "feature": true,
-      "feature_y": 0.4
+      "feature_y": 0.4,
+      "credits": {
+        "agency": "ATTTD Studios",
+        "dp": "Sam Hooper",
+        "production_designer": "Julia Dias",
+        "first_ad": "Paul McCann",
+        "stylist": "Chris Brown"
+      }
     },
     {
       "id": "skepta-pandoras-box",
@@ -100,7 +107,13 @@
       "preview": true,
       "feature_in": [
         "Music"
-      ]
+      ],
+      "credits": {
+        "dp": "Elliot Holbrow",
+        "production_designer": "Julia Dias",
+        "first_ad": "Ali Copland",
+        "stylist": "Jake Hunte"
+      }
     },
     {
       "id": "nike-pnp",
@@ -140,7 +153,14 @@
           "shape": "portrait"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "agency": "Pastdown",
+        "dp": "Spike Morris",
+        "production_designer": "Wyndham Harris",
+        "first_ad": "Jack Green",
+        "stylist": "Zakir Khan"
+      }
     },
     {
       "id": "lucozade-aj",
@@ -173,7 +193,13 @@
           "shape": "landscape"
         }
       ],
-      "preview": false
+      "preview": false,
+      "credits": {
+        "agency": "Dark Horses",
+        "talent": "Anthony Joshua",
+        "first_ad": "Gabriel O’Donohoe",
+        "stylist": "Pia Gloria"
+      }
     },
     {
       "id": "jaeger-lecoultre",
@@ -201,7 +227,12 @@
           "shape": "landscape"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "dp": "Simon Chaudoir",
+        "production_designer": "Sarah Asmail",
+        "first_ad": "Sacha Marden"
+      }
     },
     {
       "id": "chanel-vogue",
@@ -229,7 +260,15 @@
           "shape": "landscape"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "agency": "Condé Nast",
+        "talent": "Luka Sabbat, Phoebe Tonkin",
+        "dp": "Sam Meyer",
+        "production_designer": "Zach Apo‑Tsang",
+        "first_ad": "Tom Wynborne",
+        "stylist": "Makram Bitar"
+      }
     },
     {
       "id": "levis-mclaren",
@@ -257,7 +296,13 @@
         }
       ],
       "preview": true,
-      "film": ""
+      "film": "",
+      "credits": {
+        "dp": "Gilles O’Kane",
+        "production_designer": "James Middleton",
+        "first_ad": "Chris Malin",
+        "stylist": "Brian Boa"
+      }
     },
     {
       "id": "adidas-originals-sport",
@@ -313,7 +358,13 @@
       ],
       "preview": true,
       "feature": true,
-      "feature_y": 0.5
+      "feature_y": 0.5,
+      "credits": {
+        "dp": "Gilles O’Kane",
+        "production_designer": "James Middleton",
+        "first_ad": "Chris Malin",
+        "stylist": "Brian Boa"
+      }
     },
     {
       "id": "burberry-blush",
@@ -337,7 +388,13 @@
           "shape": "portrait"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "agency": "MA+ Group",
+        "dp": "Jack Reynolds",
+        "first_ad": "Danny Rumbelow",
+        "stylist": "Edward Firth"
+      }
     },
     {
       "id": "corteiz-new-era",
@@ -361,7 +418,14 @@
           "shape": "landscape"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "talent": "Novelist",
+        "dp": "Chris Ripley",
+        "production_designer": "Julia Dias",
+        "first_ad": "Billy French",
+        "stylist": "Javel"
+      }
     },
     {
       "id": "primark",
@@ -389,7 +453,10 @@
           "shape": "landscape"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "stylist": "Lorna McGee"
+      }
     },
     {
       "id": "gentle-monster",
@@ -417,7 +484,13 @@
           "shape": "portrait"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "dp": "Alex Barber",
+        "production_designer": "Joseph Bennett",
+        "first_ad": "Ty Hack",
+        "stylist": "Billy Lobos"
+      }
     },
     {
       "id": "nike-styleby",
@@ -452,7 +525,7 @@
       "year": "2025",
       "client": "FKA twigs",
       "project": "Eusexua",
-      "director": "",
+      "director": "Éamonn Zeel Freel",
       "production": "gwei.lo studios",
       "producer": "",
       "role": "Producer",
@@ -473,7 +546,12 @@
           "shape": "portrait"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "dp": "Marti Guiver",
+        "first_ad": "Freddie Wright",
+        "stylist": "Georgia Pendlebury"
+      }
     },
     {
       "id": "nike-tech",
@@ -503,7 +581,13 @@
       ],
       "preview": true,
       "feature": true,
-      "feature_y": 0.5
+      "feature_y": 0.5,
+      "credits": {
+        "dp": "João de Botelho",
+        "production_designer": "Samuel Overs",
+        "first_ad": "Rose Lucas",
+        "stylist": "Mathew Josephs"
+      }
     },
     {
       "id": "adidas-korea",
@@ -531,7 +615,14 @@
           "shape": "landscape"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "agency": "Mother",
+        "talent": "Son Heung‑min",
+        "dp": "Hyunwoo Nam",
+        "production_designer": "James Middleton",
+        "first_ad": "Ali Copland"
+      }
     },
     {
       "id": "axel-arigato",
@@ -559,7 +650,13 @@
           "shape": "landscape"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "dp": "Jake Hunter",
+        "production_designer": "Julia Dias",
+        "first_ad": "George Cassavetti",
+        "stylist": "Karolina Brown"
+      }
     },
     {
       "id": "bvlgari-yung",
@@ -574,7 +671,12 @@
       "about": "Four 30‑second portraits of young creatives for Bvlgari, plus a gameshow film.",
       "film": "https://vimeo.com/980502891",
       "gallery": [],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "dp": "Rui Jiang Ong",
+        "first_ad": "Keerthana Rajakulasingam",
+        "stylist": "Saif Hid"
+      }
     },
     {
       "id": "mowalola",
@@ -602,7 +704,10 @@
           "shape": "landscape"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "production_designer": "Hannah Rose Stewart"
+      }
     },
     {
       "id": "house-of-errors",
@@ -643,7 +748,10 @@
         }
       ],
       "preview": true,
-      "director_label": "Photographer"
+      "director_label": "Photographer",
+      "credits": {
+        "production_designer": "Naomi Field"
+      }
     },
     {
       "id": "narma",
@@ -671,7 +779,10 @@
           "shape": "portrait"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "production_designer": "Tasneem Elnayal"
+      }
     },
     {
       "id": "ouai",
@@ -728,7 +839,13 @@
           "shape": "landscape"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "dp": "Jake Scott",
+        "production_designer": "Elena Isolini",
+        "first_ad": "Ali Copland",
+        "stylist": "Stephy Galvani"
+      }
     },
     {
       "id": "camperlab",
@@ -756,14 +873,19 @@
           "shape": "landscape"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "dp": "Jake Scott",
+        "first_ad": "Jack Meredith",
+        "stylist": "George Krakowiak"
+      }
     },
     {
       "id": "alexa-chung",
       "year": "2024",
       "client": "Alexa Chung",
       "project": "Interview Magazine, Winter 24",
-      "director": "",
+      "director": "Ladislav Kyllar",
       "production": "Interview Magazine",
       "producer": "",
       "role": "Production Manager",
@@ -784,7 +906,11 @@
           "shape": "portrait"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "stylist": "America Korban"
+      },
+      "director_label": "Photographer"
     },
     {
       "id": "jungle-gap",
@@ -814,7 +940,10 @@
       ],
       "preview": true,
       "feature": true,
-      "feature_y": 0.5
+      "feature_y": 0.5,
+      "credits": {
+        "talent": "Tyla"
+      }
     },
     {
       "id": "glendronach",
@@ -842,7 +971,12 @@
           "shape": "portrait"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "agency": "Southpaw",
+        "dp": "Tony Miller",
+        "first_ad": "Elaine Mackenzie"
+      }
     },
     {
       "id": "ottolinger-puma",
@@ -870,14 +1004,19 @@
           "shape": "landscape"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "dp": "Jeremy Valender",
+        "production_designer": "Tom Schneider",
+        "first_ad": "Ali Copland"
+      }
     },
     {
       "id": "moncler-adidas",
       "year": "2023",
       "client": "Moncler x adidas Originals",
       "project": "The Art of Explorers",
-      "director": "",
+      "director": "Hanna Moon",
       "production": "Lafour Studios",
       "producer": "Chiara Lafour",
       "role": "Production Manager",
@@ -898,7 +1037,12 @@
           "shape": "landscape"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "agency": "WeSayHi",
+        "dp": "Jeremy Valender"
+      },
+      "director_label": "Photographer"
     },
     {
       "id": "fred-again",
@@ -954,7 +1098,12 @@
           "shape": "landscape"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "dp": "Ahmet Husseyn",
+        "first_ad": "Ty Hack",
+        "stylist": "Holly Macdonald"
+      }
     },
     {
       "id": "fred-again-rumble",
@@ -1019,7 +1168,7 @@
       "year": "2023",
       "client": "Moncler x Alicia Keys",
       "project": "The Art of Genius",
-      "director": "",
+      "director": "Ibrahem Hasan",
       "production": "Lafour Studios",
       "producer": "Chiara Lafour",
       "role": "Production Manager",
@@ -1040,7 +1189,12 @@
           "shape": "landscape"
         }
       ],
-      "preview": true
+      "preview": true,
+      "credits": {
+        "agency": "WeSayHi",
+        "dp": "Alexander Ingham Brooke",
+        "first_ad": "Clara Paris"
+      }
     },
     {
       "id": "aston-martin",

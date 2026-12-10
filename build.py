@@ -423,6 +423,13 @@ def build_job(i):
     about = f'<p class="note">{e(j["about"])}</p>' if j.get("about") else ""
     producer_row = (f'<div class="dl-row"><dt>Producer</dt><dd>{e(j["producer"])}</dd></div>' if j.get("producer") else "")
     director_row = (f'<div class="dl-row"><dt>{e(j.get("director_label", "Director"))}</dt><dd>{e(j["director"])}</dd></div>' if j["director"] else "")
+    # Extra credits, shown only when filled: agency sits with the company lines, the rest after the director
+    cr = j.get("credits", {})
+    def crow(key, label):
+        return f'<div class="dl-row"><dt>{label}</dt><dd>{e(cr[key])}</dd></div>' if cr.get(key) else ""
+    agency_row = crow("agency", "Agency")
+    crew_rows = "".join(crow(k, l) for k, l in (("talent", "Talent"), ("dp", "DP"), ("production_designer", "Production designer"),
+                                                ("first_ad", "1st AD"), ("stylist", "Stylist")))
     work = {"@context": "https://schema.org", "@type": "CreativeWork", "name": f"{j['client']}, {j['project']}",
             "description": j.get("about") or note, "image": f"{SITE_URL}/static/img/{j['id']}/share.jpg",
             "url": f"{SITE_URL}/work/{j['id']}/", "dateCreated": j["year"], "genre": j["type"],
@@ -445,8 +452,10 @@ def build_job(i):
 <dl>
 <div class="dl-row first"><dt>Role</dt><dd class="b">{e(j['role'])}</dd></div>
 <div class="dl-row"><dt>Production company</dt><dd class="b">{e(j['production'])}</dd></div>
+{agency_row}
 {producer_row}
 {director_row}
+{crew_rows}
 <div class="dl-row last"><dt>Year</dt><dd>{e(j['year'])}</dd></div>
 </dl>
 {about or f'<p class="note">{e(note)}</p>'}
