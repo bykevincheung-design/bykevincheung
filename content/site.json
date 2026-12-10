@@ -103,6 +103,46 @@
       ]
     },
     {
+      "id": "nike-pnp",
+      "year": "2026",
+      "client": "Nike London x PNP",
+      "project": "Campaign",
+      "director": "Blackwall",
+      "production": "Untold Studios",
+      "producer": "Freddie Barrass",
+      "role": "Production Manager",
+      "type": "Commercial",
+      "about": "Shot on the top floor of the Truman Brewery, where every bit of kit went up in the lift or by hand, including the biggest Scorpio crane that would fit. The camera was an Alexa Mini LF with an old B4 broadcast zoom that doesn’t quite cover the sensor, so the edges of frame go soft and strange.",
+      "film": "/static/img/nike-pnp/film.mp4",
+      "gallery": [
+        {
+          "src": "1.jpg",
+          "shape": "portrait"
+        },
+        {
+          "src": "2.jpg",
+          "shape": "portrait"
+        },
+        {
+          "src": "3.jpg",
+          "shape": "portrait"
+        },
+        {
+          "src": "4.jpg",
+          "shape": "portrait"
+        },
+        {
+          "src": "5.jpg",
+          "shape": "portrait"
+        },
+        {
+          "src": "6.jpg",
+          "shape": "portrait"
+        }
+      ],
+      "preview": true
+    },
+    {
       "id": "lucozade-aj",
       "year": "2026",
       "client": "Lucozade",
