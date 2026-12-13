@@ -529,3 +529,62 @@ html:active-view-transition-type(back)::view-transition-new(root) { animation: v
 /* the tile you came back to marks itself briefly */
 .tile.was-here .tile-media { animation: was-here 1.8s ease forwards; }
 @keyframes was-here { 0%, 40% { outline: 1px solid var(--ink); outline-offset: 6px; } 100% { outline: 1px solid transparent; outline-offset: 6px; } }
+
+/* ---- Small details, Dec 2026 ---- */
+/* Highlighted text takes the accent */
+::selection { background: var(--accent); color: var(--ink); }
+
+/* Soft blurred stand-in behind each picture until it loads */
+img.lq { background-size: cover; background-position: center; background-repeat: no-repeat; }
+
+/* Arrow-key hint on the Next banner, computers only */
+.next-keys kbd { font: inherit; display: inline-block; min-width: 1.7em; padding: 1px 5px; border: 1px solid rgba(255,255,255,.55); border-radius: 4px; text-align: center; line-height: 1.3; }
+@media (hover: none), (max-width: 700px) { .next-keys { display: none; } }
+
+/* Full-screen stills */
+.gallery img, .job-hero { cursor: zoom-in; }
+@media (hover: hover) and (pointer: fine) {
+  .gallery img, .job-hero { cursor: url(/static/cursors/view.svg) 30 30, zoom-in; }
+}
+.lb { position: fixed; inset: 0; z-index: 70; color: #F1F1EF; opacity: 0; pointer-events: none; transition: opacity .4s cubic-bezier(.2,.7,.2,1); }
+.lb::before { content: ""; position: absolute; inset: 0; background: #0E0E0E; }
+.lb:focus { outline: none; }
+.lb-x:focus:not(:focus-visible) { outline: none; }
+.lb.on { opacity: 1; pointer-events: auto; }
+.lb, .lb * { cursor: zoom-out; }
+.lb button, .lb button * { cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .lb button, .lb button * { cursor: url(/static/cursors/ring.svg) 14 14, pointer; } }
+.lb-stage { position: absolute; inset: 64px 88px 72px; display: flex; align-items: center; justify-content: center; }
+.lb-img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transform-origin: 50% 50%; will-change: transform, opacity; user-select: none; -webkit-user-drag: none; }
+.lb-top, .lb-bot { position: absolute; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 32px; font-size: 12px; }
+.lb-top { top: 0; height: 64px; }
+.lb-bot { bottom: 0; height: 72px; }
+.lb-count { font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.lb-count b { font-weight: 500; color: var(--accent); }
+.lb-cap { font-family: var(--serif); font-style: italic; font-size: 20px; text-transform: none; letter-spacing: 0; color: rgba(241,241,239,.85); }
+.lb-x { display: inline-flex; align-items: center; gap: 10px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-transform: uppercase; letter-spacing: .05em; }
+.lb-x::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.lb-arr { position: absolute; top: 50%; width: 56px; height: 56px; margin-top: -28px; border: 1px solid rgba(241,241,239,.35); border-radius: 50%; background: none; color: #F1F1EF; font-size: 20px; transition: background .25s, border-color .25s, transform .25s; }
+.lb-arr:hover { background: rgba(241,241,239,.1); border-color: #F1F1EF; transform: scale(1.06); }
+.lb-prev { left: 20px; } .lb-next { right: 20px; }
+.lb.single .lb-arr, .lb.single .lb-count { visibility: hidden; }
+@media (max-width: 700px) {
+  .lb-stage { inset: 56px 0 64px; }
+  .lb-top, .lb-bot { padding: 0 16px; }
+  .lb-top { height: 56px; } .lb-bot { height: 64px; }
+  .lb-arr { display: none; }
+  .lb-cap { font-size: 17px; }
+}
+
+/* Credits: a still of the job follows the cursor along the rows */
+.cpv { position: fixed; left: 0; top: 0; z-index: 30; width: 190px; aspect-ratio: 4 / 5; pointer-events: none; overflow: hidden; background: #D9D9D5;
+  opacity: 0; transform: translate3d(-999px,-999px,0); transition: opacity .25s ease; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); }
+.cpv.on { opacity: 1; }
+.cpv-in { position: absolute; inset: 0; transform: scale(.86); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.cpv.on .cpv-in { transform: scale(1); }
+.cpv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s ease; }
+.cpv img.show { opacity: 1; }
+@media (hover: none), (max-width: 900px) { .cpv { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cpv-in { transition: none; transform: none; } }
+body.lb-open .glow { opacity: 0; }
+.job-hero { height: auto; }

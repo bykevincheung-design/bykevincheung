@@ -29,6 +29,14 @@ except FileNotFoundError:
     CLIP_STARTS = {}
 
 
+# Tiny blurred stand-ins shown behind each picture while it loads (made by lqip.py, run from optimise.py)
+try:
+    with open(os.path.join(ROOT, "content", "lqip.json"), encoding="utf-8") as f:
+        LQIP = json.load(f)
+except FileNotFoundError:
+    LQIP = {}
+
+
 def agent_mail():
     """Agent email link with the subject already filled in, so booking is one tap."""
     from urllib.parse import quote
@@ -80,10 +88,15 @@ def picture(folder, name, sizes, alt, cls="", lazy=True, fallback=None, w=None, 
         if widths:
             ss = ", ".join(f"/static/img/{folder}/{name}-{w_}.{ext} {w_}w" for w_ in widths)
             srcs += f'<source type="{typ}" srcset="{ss}" sizes="{sizes}">'
+    lq = LQIP.get(f"{folder}/{name}")
+    if lq and not (w and h) and "job-hero" in cls:
+        w, h = lq[1], lq[2]   # real size, so the space (and its blurred stand-in) is there before the picture arrives
     dims = f' width="{w}" height="{h}"' if w and h else ""
     attrs = (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"' if fetch else "")
+    cls = (cls + " lq").strip() if lq else cls
     c = f' class="{cls}"' if cls else ""
-    return f'<picture>{srcs}<img{c} src="/static/img/{folder}/{fb}" alt="{e(alt)}"{dims}{attrs}></picture>'
+    bg = f' style="background-image:url(&quot;{lq[0]}&quot;)"' if lq else ""
+    return f'<picture>{srcs}<img{c} src="/static/img/{folder}/{fb}" alt="{e(alt)}"{dims}{attrs}{bg}></picture>'
 
 
 def ld(obj):
@@ -117,6 +130,10 @@ def head(title, desc, image, path, kind="website", schema=""):
 <meta name="twitter:image" content="{SITE_URL}{image}">
 {schema}
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#F1F1EF">
+<meta name="apple-mobile-web-app-title" content="Kevin Cheung">
 {FONTS}
 <link rel="stylesheet" href="/static/site.css?v={CSS_V}">
 {ANALYTICS}
@@ -298,9 +315,10 @@ def build_home():
     credits = []
     for j in JOBS:
         credits.append(dict(year=j["year"], client=j["client"], project=j["project"], director=j["director"],
-                            production=j["production"], role=j["role"], type=j["type"], href=f"/work/{j['id']}/"))
+                            production=j["production"], role=j["role"], type=j["type"], href=f"/work/{j['id']}/",
+                            img=f"/static/img/{j['id']}/card-450.webp" if os.path.exists(os.path.join(ROOT, "static", "img", j["id"], "card-450.webp")) else ""))
     for c in S["other_credits"]:
-        credits.append(dict(c, href=""))
+        credits.append(dict(c, href="", img=""))
     credits.sort(key=lambda c: c["year"], reverse=True)
     types = ["Commercial", "Fashion", "Music", "Live"]
     pills = [f'<button type="button" class="pill" aria-pressed="true" data-filter="All">All <span>{len(credits)}</span></button>']
@@ -311,6 +329,7 @@ def build_home():
     for c in credits:
         tag = "a" if c["href"] else "div"
         href = f' href="{c["href"]}"' if c["href"] else ""
+        href += f' data-img="{c["img"]}"' if c["img"] else ""
         arrow = "  →" if c["href"] else ""
         rows.append(f"""<{tag} class="row" data-type="{e(c['type'])}"{href}>
 <span class="c-client">{e(c['client'])}</span>
@@ -414,6 +433,7 @@ def build_job(i):
     j = JOBS[i]
     chain = [x for x in JOBS if not x.get("filter_only")] if not j.get("filter_only") else JOBS
     n = chain[(chain.index(j) + 1) % len(chain)]
+    pv = chain[(chain.index(j) - 1) % len(chain)]
     note = f"{j['client']}, {j['project']}. " + (
         f"{'Shot by' if j.get('director_label') == 'Photographer' else 'Directed by'} {j['director']} with {j['production']}." if j["director"] else f"With {j['production']}.")
     gallery = "".join(
@@ -438,7 +458,7 @@ def build_job(i):
                 f"{note} {S['name']}, {j['role']}.",
                 f"/static/img/{j['id']}/share.jpg", f"/work/{j['id']}/", kind="article", schema=ld(work))
     html += header(False)
-    html += f"""<main id="top" class="job-page">
+    html += f"""<main id="top" class="job-page" data-prev="/work/{pv['id']}/" data-next="/work/{n['id']}/">
 <section class="wrap job-head">
 <div class="mono muted">{e(j['type'])} · {e(j['year'])}</div>
 <h1 class="job-title">{e(j['client'])}</h1>
@@ -474,7 +494,7 @@ def build_job(i):
 <section class="next" aria-label="Next project">
 <a class="next-in" href="/work/{n['id']}/">
 <span class="next-media">{picture(n['id'], 'hero', '100vw', n['client'] + ', ' + n['project'])}</span>
-<span class="wrap next-cap"><span class="mono next-k">Next project</span><span class="next-t">{e(n['client']).replace('\u2011', '-')}</span><span class="next-s">{e(n['project'])}</span></span>
+<span class="wrap next-cap"><span class="mono next-k">Next project<span class="next-keys" aria-hidden="true"> · <kbd>←</kbd> <kbd>→</kbd> to browse</span></span><span class="next-t">{e(n['client']).replace('\u2011', '-')}</span><span class="next-s">{e(n['project'])}</span></span>
 </a>
 </section>
 </main>
@@ -488,6 +508,8 @@ def main():
         shutil.rmtree(DIST)
     os.makedirs(DIST)
     shutil.copytree(os.path.join(ROOT, "static"), os.path.join(DIST, "static"))
+    for f in ("apple-touch-icon.png", "site.webmanifest"):   # phones look for these at the top level
+        shutil.copy(os.path.join(ROOT, "static", f), os.path.join(DIST, f))
     with open(os.path.join(DIST, "index.html"), "w", encoding="utf-8") as f:
         f.write(build_home())
     for i, j in enumerate(JOBS):

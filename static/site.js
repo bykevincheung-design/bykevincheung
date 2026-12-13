@@ -942,3 +942,225 @@ var Decode = (function () {
   // most people play the film: warm up shortly after the page settles anyway
   addEventListener('load', function () { setTimeout(warm, 1500); });
 })();
+
+// ---- Small details, Dec 2026 ----
+
+// Leave the tab and its title calls out to you; come back and it goes back to normal
+(function () {
+  if (!matchMedia('(hover: hover)').matches) return;   // phones show the title in the tab switcher, so leave it alone there
+  var calls = ['Still rolling…', 'Back to one?', 'Holding for you…'];
+  var real = document.title, i = Math.floor(Math.random() * calls.length);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { real = document.title; document.title = '● ' + calls[i]; i = (i + 1) % calls.length; }
+    else document.title = real;
+  });
+})();
+
+// Full-screen stills: click a still on a campaign page and it grows out of its spot to fill the screen.
+// Arrows (or a swipe on a phone) step through, with a frame counter. Esc, a click or the Close button puts it back.
+(function () {
+  var page = document.querySelector('.job-page');
+  if (!page) return;
+  var imgs = [].slice.call(page.querySelectorAll('.job-hero, .gallery img'));
+  if (!imgs.length) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = imgs.length, at = 0, open = false, busy = false;
+  var caption = (imgs[0].getAttribute('alt') || '').replace(', ', ' · ');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  var lb = document.createElement('div');
+  lb.className = 'lb' + (total < 2 ? ' single' : '');
+  lb.setAttribute('role', 'dialog'); lb.tabIndex = -1; lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Stills');
+  lb.innerHTML = '<div class="lb-top mono"><span class="lb-count"></span><button class="lb-x" type="button">Close</button></div>' +
+    '<div class="lb-stage"><img class="lb-img" alt=""></div>' +
+    '<button class="lb-arr lb-prev" type="button" aria-label="Previous still">←</button>' +
+    '<button class="lb-arr lb-next" type="button" aria-label="Next still">→</button>' +
+    '<div class="lb-bot mono"><span class="lb-cap"></span><span class="lb-hint"></span></div>';
+  document.body.appendChild(lb);
+  var big = lb.querySelector('.lb-img'), count = lb.querySelector('.lb-count');
+  lb.querySelector('.lb-cap').textContent = caption;
+  if (matchMedia('(hover: hover)').matches && total > 1) lb.querySelector('.lb-hint').textContent = '← → to step through · Esc to close';
+
+  // the largest version the page knows about for this still, in the same format the browser is already using
+  function largest(img) {
+    var pic = img.parentNode, cur = img.currentSrc || img.src, ext = (cur.match(/\.(avif|webp|jpg)/) || [])[1];
+    var best = img.src, bw = 0;
+    if (pic && pic.tagName === 'PICTURE') [].forEach.call(pic.querySelectorAll('source'), function (s) {
+      if (ext && s.type.indexOf(ext) < 0) return;
+      s.srcset.split(',').forEach(function (part) {
+        var p = part.trim().split(/\s+/), w = parseInt(p[1], 10);
+        if (w > bw) { bw = w; best = p[0]; }
+      });
+    });
+    return best;
+  }
+  function setCount() {
+    count.innerHTML = '<b>' + pad(at + 1) + '</b> / ' + pad(total);
+  }
+  // show the small version straight away (already loaded), then swap in the big one when it arrives
+  function load(img) {
+    big.src = img.currentSrc || img.src;
+    var url = largest(img);
+    if (url && url !== big.src) {
+      var pre = new Image();
+      pre.onload = function () { if (imgs[at] === img) big.src = url; };
+      pre.src = url;
+    }
+    big.alt = img.alt;
+  }
+  // where the still will sit once full size
+  function fitRect(img) {
+    var stage = lb.querySelector('.lb-stage').getBoundingClientRect();
+    var nw = img.naturalWidth || img.width, nh = img.naturalHeight || img.height;
+    var s = Math.min(stage.width / nw, stage.height / nh);
+    var w = nw * s, h = nh * s;
+    return { left: stage.left + (stage.width - w) / 2, top: stage.top + (stage.height - h) / 2, width: w, height: h };
+  }
+  function fly(from, to, back) {
+    var sx = from.width / to.width;
+    var dx = (from.left + from.width / 2) - (to.left + to.width / 2), dy = (from.top + from.height / 2) - (to.top + to.height / 2);
+    var a = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ')', b = 'none';
+    return big.animate(back ? [{ transform: b }, { transform: a, opacity: 0.6 }] : [{ transform: a }, { transform: b }],
+      { duration: reduce ? 0 : 560, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'forwards' });
+  }
+
+  // size the big still to its full-screen spot (the small version would otherwise stay at its own pixel size)
+  function size(img) { var r = fitRect(img); big.style.width = r.width + 'px'; big.style.height = r.height + 'px'; return r; }
+  function show(i) {
+    at = i; open = true;
+    var img = imgs[i];
+    load(img); setCount();
+    document.body.classList.add('lb-open');
+    if (window.lenis) window.lenis.stop(); else document.documentElement.style.overflow = 'hidden';
+    lb.classList.add('on');
+    var from = img.getBoundingClientRect();
+    img.style.visibility = 'hidden';
+    var go = function () { var anim = fly(from, size(img)); anim.finished.then(function () { img.style.visibility = ''; anim.cancel(); }).catch(function () {}); };
+    if (img.complete) go(); else img.addEventListener('load', go, { once: true });
+    lb.focus({ preventScroll: true });
+  }
+  function close() {
+    if (!open || busy) return;
+    open = false;
+    var img = imgs[at], r = img.getBoundingClientRect();
+    var onScreen = r.bottom > 0 && r.top < innerHeight;
+    lb.classList.remove('on');
+    if (onScreen && !reduce) {
+      img.style.visibility = 'hidden';
+      var anim = fly(r, fitRect(img), true);
+      anim.finished.then(function () { img.style.visibility = ''; anim.cancel(); }).catch(function () {});
+    }
+    document.body.classList.remove('lb-open');
+    if (window.lenis) window.lenis.start(); else document.documentElement.style.overflow = '';
+  }
+  function step(d) {
+    if (!open || busy || total < 2) return;
+    busy = true;
+    var next = (at + d + total) % total;
+    var out = big.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (-d * 40) + 'px)' }],
+      { duration: reduce ? 0 : 200, easing: 'ease-in', fill: 'forwards' });
+    out.finished.then(function () {
+      at = next; load(imgs[at]); size(imgs[at]); setCount();
+      out.cancel();
+      big.animate([{ opacity: 0, transform: 'translateX(' + (d * 40) + 'px)' }, { opacity: 1, transform: 'none' }],
+        { duration: reduce ? 0 : 320, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished.then(function () { busy = false; });
+    });
+  }
+
+  imgs.forEach(function (img, i) {
+    img.addEventListener('click', function () { show(i); });
+  });
+  lb.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
+  lb.querySelector('.lb-next').addEventListener('click', function (e) { e.stopPropagation(); step(1); });
+  lb.querySelector('.lb-x').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (!e.target.closest('button')) close(); });
+  addEventListener('keydown', function (e) {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+  var sx = null, sy = 0;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    else if (dy > 80) close();   // swipe down to close
+  });
+  addEventListener('resize', function () { if (open) { big.getAnimations().forEach(function (a) { a.finish(); }); size(imgs[at]); } });
+})();
+
+// Campaign pages: left and right arrow keys go to the previous and next project
+(function () {
+  var page = document.querySelector('.job-page');
+  if (!page || !page.dataset.next) return;
+  addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    if (document.body.classList.contains('lb-open') || document.body.classList.contains('theatre')) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'ArrowRight') {
+      var next = document.querySelector('a.next-in');
+      if (next) next.click(); else location.href = page.dataset.next;   // clicking the banner keeps its picture morph
+    } else if (e.key === 'ArrowLeft') location.href = page.dataset.prev;
+  });
+})();
+
+// Credits: hover a row and a still of that job follows the cursor, swapping softly between rows
+(function () {
+  var table = document.querySelector('.table');
+  if (!table || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var rows = [].slice.call(table.querySelectorAll('a.row[data-img]'));
+  if (!rows.length) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var box = document.createElement('div');
+  box.className = 'cpv'; box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = '<div class="cpv-in"></div>';
+  document.body.appendChild(box);
+  var inner = box.firstChild, cache = {}, shown = null;
+  var mx = 0, my = 0, x = 0, y = 0, vx = 0, run = false, on = false;
+
+  function imgFor(src) {
+    if (!cache[src]) { var im = new Image(); im.decoding = 'async'; im.src = src; im.alt = ''; inner.appendChild(im); cache[src] = im; }
+    return cache[src];
+  }
+  // fetch the stills once the credits are close, so they're ready on first hover
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { rows.forEach(function (r) { imgFor(r.dataset.img); }); io.disconnect(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(table);
+  }
+  function swap(src) {
+    var im = imgFor(src);
+    if (shown === im) return;
+    if (shown) shown.classList.remove('show');
+    im.classList.add('show'); shown = im;
+  }
+  function tick() {
+    var k = reduce ? 1 : 0.16;
+    var px = x;
+    x += (mx - x) * k; y += (my - y) * k;
+    vx = x - px;
+    var w = box.offsetWidth, h = box.offsetHeight;
+    var left = mx + 28 + w > innerWidth - 16 ? x - w - 28 : x + 28;   // flip to the left near the right edge
+    var top = Math.min(Math.max(y - h / 2, 76), innerHeight - h - 16);
+    var tilt = reduce ? 0 : Math.max(-6, Math.min(6, vx * 0.35));
+    box.style.transform = 'translate3d(' + left.toFixed(1) + 'px,' + top.toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
+    if (on || Math.abs(mx - x) > 0.5 || Math.abs(my - y) > 0.5) requestAnimationFrame(tick); else run = false;
+  }
+  function start() { if (!run) { run = true; requestAnimationFrame(tick); } }
+  table.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; start(); }, { passive: true });
+  rows.forEach(function (r) {
+    r.addEventListener('mouseenter', function (e) {
+      if (!on) { x = mx = e.clientX; y = my = e.clientY; }   // first appearance: start right at the cursor, no slide in from nowhere
+      on = true; swap(r.dataset.img); box.classList.add('on'); start();
+    });
+    r.addEventListener('mouseleave', function (e) {
+      var to = e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('a.row[data-img]');
+      if (!to) { on = false; box.classList.remove('on'); }
+    });
+  });
+  addEventListener('scroll', function () { if (on && !table.matches(':hover')) { on = false; box.classList.remove('on'); } }, { passive: true });
+})();

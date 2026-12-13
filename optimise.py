@@ -69,3 +69,6 @@ for j in S["jobs"]:
         if os.path.exists(p):
             save_set(Image.open(p).convert("RGB"), d, os.path.splitext(g["src"])[0], WIDTHS["gallery"], p)
     print("ok", j["id"])
+
+import lqip  # tiny blurred placeholders for every image (content/lqip.json)
+lqip.main()

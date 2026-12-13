@@ -1,0 +1,21 @@
+{
+ "name": "Kevin Cheung",
+ "short_name": "Kevin Cheung",
+ "start_url": "/",
+ "display": "browser",
+ "background_color": "#F1F1EF",
+ "theme_color": "#F1F1EF",
+ "icons": [
+  {
+   "src": "/static/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/static/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
