@@ -17,7 +17,7 @@
 
 * { box-sizing: border-box; }
 html { background: var(--ground); scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: transparent; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: #5A5A5A; }
 img { display: block; max-width: 100%; }
@@ -33,13 +33,16 @@ img { display: block; max-width: 100%; }
   a, a *, button, button * { cursor: url(/static/cursors/ring.svg) 14 14, pointer; }
   .tile, .tile *, .next-in, .next-in * { cursor: url(/static/cursors/dot.svg) 8 8, pointer; }
 }
+/* Flowing background, drawn by flow.js */
+#flow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; pointer-events: none; background: #e4e0d9; }
+
 .glow { position: fixed; left: 0; top: 0; width: 420px; height: 420px; border-radius: 50%; pointer-events: none; z-index: 20;
   transform: translate3d(-600px, -600px, 0); will-change: transform;
   background: radial-gradient(circle, rgba(255,74,28,0.22) 0%, rgba(255,74,28,0.08) 35%, rgba(255,74,28,0) 68%); }
 @media (hover: none) { .glow { display: none; } }
 
 /* Header */
-.top { position: sticky; top: 0; z-index: 10; background: var(--ground); border-bottom: 1px solid var(--ink); }
+.top { position: sticky; top: 0; z-index: 10; background: rgba(241,241,239,.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--ink); }
 .top-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-top: 14px; padding-bottom: 14px;
   font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
 .logo { font-family: var(--sans); font-weight: 800; font-size: 15px; letter-spacing: 0.02em; font-variation-settings: 'wdth' 125; }
@@ -510,9 +513,10 @@ html:active-view-transition-type(back)::view-transition-new(root) { animation: v
   .mm-gap { margin-top: 10px; }
   html.mm-open .mm-foot { opacity: 1; transform: none; transition-delay: .38s; }
 
-  .page { position: relative; z-index: 1; background: var(--ground); transform-origin: 50% var(--mm-oy, 50vh);
+  .page { position: relative; z-index: 1; background: transparent; transform-origin: 50% var(--mm-oy, 50vh);
     transition: transform .75s cubic-bezier(.76,0,.24,1), border-radius .75s cubic-bezier(.76,0,.24,1), filter .75s ease; }
   .page::after { content: ""; position: fixed; inset: 0; z-index: 50; background: transparent; pointer-events: none; }
+  html.mm-open .page, html.mm-closing .page { background: var(--ground); }
   html.mm-open .page { transform: translate3d(-58vw, 0, 0) scale(.86); border-radius: 14px; overflow: hidden; filter: brightness(.55); }
   html.mm-open .page::after { pointer-events: auto; }
   html.mm-open, html.mm-open body { overflow: hidden; background: #0E0E0E; }
