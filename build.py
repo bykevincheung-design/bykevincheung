@@ -142,7 +142,6 @@ def head(title, desc, image, path, kind="website", schema=""):
 </head>
 <body>
 <canvas id="flow" aria-hidden="true"></canvas>
-<div class="glow" aria-hidden="true"></div>
 """
 
 

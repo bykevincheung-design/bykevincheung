@@ -1,17 +1,3 @@
-// Soft glow that follows the cursor
-(function () {
-  var glow = document.querySelector('.glow');
-  if (!glow || !window.matchMedia('(hover: hover)').matches) return;
-  var mx = -600, my = -600, x = -600, y = -600, run = false;
-  function tick() {
-    x += (mx - x) * 0.1;
-    y += (my - y) * 0.1;
-    glow.style.transform = 'translate3d(' + (x - 210) + 'px,' + (y - 210) + 'px,0)';
-    if (Math.abs(mx - x) > 0.5 || Math.abs(my - y) > 0.5) requestAnimationFrame(tick); else run = false;   // rest when the cursor does
-  }
-  window.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; if (!run) { run = true; requestAnimationFrame(tick); } }, { passive: true });
-})();
-
 // Play a short clip when hovering a work tile.
 // If the tile's still was taken from the film (data-s), the clip starts on that exact frame and appears at once,
 // so the picture simply starts moving. Photo stills fade softly into the clip instead.
