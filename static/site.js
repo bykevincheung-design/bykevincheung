@@ -36,11 +36,28 @@
   // so hovering starts the picture moving straight away instead of waiting for the download.
   var save = navigator.connection && navigator.connection.saveData;
   if (save || !('IntersectionObserver' in window)) return;
+  // One clip at a time, only while the page is still, so loading never competes with scrolling
+  var queue = [], busy = false, lastScroll = 0;
+  addEventListener('scroll', function () { lastScroll = performance.now(); }, { passive: true });
+  var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 60); };
+  function pump() {
+    if (busy || !queue.length) return;
+    if (performance.now() - lastScroll < 250) { setTimeout(pump, 250); return; }
+    idle(function () {
+      if (busy || !queue.length) return;
+      var v = queue.shift(); busy = true;
+      var next = function () { if (!busy) return; busy = false; pump(); };
+      var park = function () { var s = parseFloat(v.dataset.s); if (s && v.paused) { try { v.currentTime = s; } catch (e) {} } };
+      v.preload = 'auto';
+      v.addEventListener('canplaythrough', next, { once: true });
+      v.addEventListener('error', next, { once: true });
+      setTimeout(next, 3000);
+      if (v.readyState >= 1) park(); else { v.addEventListener('loadedmetadata', park, { once: true }); v.load(); }
+    }, { timeout: 1500 });
+  }
   function warm(v) {
     if (v.dataset.warm) return; v.dataset.warm = '1';
-    v.preload = 'auto';
-    var park = function () { var s = parseFloat(v.dataset.s); if (s && v.paused) { try { v.currentTime = s; } catch (e) {} } };
-    if (v.readyState >= 1) park(); else { v.addEventListener('loadedmetadata', park, { once: true }); v.load(); }
+    queue.push(v); pump();
   }
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { warm(e.target.querySelector('video')); io.unobserve(e.target); } });
@@ -465,7 +482,7 @@
   var media = [].slice.call(grid.querySelectorAll('.tile-media'));
   var seen = new Set();
   if (!reduce && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); }); }, { rootMargin: '100px 0px' });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('vis', e.isIntersecting); e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); }); }, { rootMargin: '100px 0px' });
     media.forEach(function (m) { io.observe(m); });
   }
 
@@ -504,9 +521,7 @@
     // depth
     var moves = [];
     seen.forEach(function (m) { var r = m.getBoundingClientRect(); moves.push([m, (r.top + r.height / 2 - vh / 2) / vh]); });
-    var reelEl = document.querySelector('.reel');
     var reelBottom = reelEl ? reelEl.getBoundingClientRect().bottom : 0;
-    var aboutEl = document.getElementById('about');
     var aboutTop = aboutEl ? aboutEl.getBoundingClientRect().top : 1e9;
     var name = sections[0].name;
     sections.forEach(function (sec) { if (sec.el.getBoundingClientRect().top <= vh * 0.88) name = sec.name; });
@@ -525,6 +540,7 @@
     mark.classList.toggle('below', y < top + 260);   // near the top, the label hangs below the tick so the header never covers it
     setLabel(name);   // switches as soon as the section comes into view
   }
+  var reelEl = document.querySelector('.reel'), aboutEl = document.getElementById('about');
   var sections = [['Portfolio', '.reel, #work'], ['Credits', '#credits'], ['About', '#about']]
     .map(function (p) { return { name: p[0], el: document.querySelector(p[1]) }; })
     .filter(function (p) { return p.el; });
@@ -1124,12 +1140,15 @@ var Decode = (function () {
     if (shown) shown.classList.remove('show');
     im.classList.add('show'); shown = im;
   }
+  var bw = 0, bh = 0;
+  addEventListener('resize', function () { bw = 0; });
   function tick() {
     var k = reduce ? 1 : 0.16;
     var px = x;
     x += (mx - x) * k; y += (my - y) * k;
     vx = x - px;
-    var w = box.offsetWidth, h = box.offsetHeight;
+    if (!bw) { bw = box.offsetWidth; bh = box.offsetHeight; }
+    var w = bw, h = bh;
     var left = mx + 28 + w > innerWidth - 16 ? x - w - 28 : x + 28;   // flip to the left near the right edge
     var top = Math.min(Math.max(y - h / 2, 76), innerHeight - h - 16);
     var tilt = reduce ? 0 : Math.max(-6, Math.min(6, vx * 0.35));
@@ -1149,4 +1168,13 @@ var Decode = (function () {
     });
   });
   addEventListener('scroll', function () { if (on && !table.matches(':hover')) { on = false; box.classList.remove('on'); } }, { passive: true });
+})();
+
+
+// Each picture carries a blurred stand-in while it loads. Once the real one is in, drop it,
+// so the browser isn't redrawing a hidden blur behind every image as the page moves.
+(function () {
+  function done(im) { if (im.classList && im.classList.contains('lq')) { im.style.backgroundImage = 'none'; im.classList.remove('lq'); } }
+  document.addEventListener('load', function (e) { if (e.target.tagName === 'IMG') done(e.target); }, true);
+  document.querySelectorAll('img.lq').forEach(function (im) { if (im.complete && im.naturalWidth) done(im); });
 })();

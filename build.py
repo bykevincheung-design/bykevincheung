@@ -62,7 +62,6 @@ def _version(path):
 
 CSS_V = _version("static/site.css")
 JS_V = _version("static/site.js")
-FLOW_V = _version("static/flow.js")
 # Google Analytics 4: only on the real domain, ads features off, visitors can switch it off in the footer.
 GA = S.get("ga_id", "")
 ANALYTICS = ("""<script>
@@ -141,7 +140,6 @@ def head(title, desc, image, path, kind="website", schema=""):
 <script type="speculationrules">{{"prefetch":[{{"where":{{"or":[{{"href_matches":"/work/*"}},{{"href_matches":"/"}}]}},"eagerness":"moderate"}}]}}</script>
 </head>
 <body>
-<canvas id="flow" aria-hidden="true"></canvas>
 """
 
 
@@ -187,7 +185,7 @@ def header(on_home):
 
 
 def footer():
-    return FOOT.replace("JSV", JS_V).replace("FLOWV", FLOW_V)
+    return FOOT.replace("JSV", JS_V)
 
 
 FOOT = """<footer class="foot">
@@ -203,7 +201,6 @@ FOOT = """<footer class="foot">
 </div>
 <script src="/static/vendor/lenis.min.js?v=1.1.20"></script>
 <script src="/static/site.js?v=JSV"></script>
-<script src="/static/flow.js?v=FLOWV"></script>
 <div id="vt-ready" hidden></div>
 </body>
 </html>
