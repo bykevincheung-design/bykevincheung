@@ -137,7 +137,7 @@ def head(title, desc, image, path, kind="website", schema=""):
 {FONTS}
 <link rel="stylesheet" href="/static/site.css?v={CSS_V}">
 {ANALYTICS}
-<script type="speculationrules">{{"prefetch":[{{"where":{{"or":[{{"href_matches":"/work/*"}},{{"href_matches":"/"}}]}},"eagerness":"moderate"}}]}}</script>
+<script type="speculationrules">{{"prerender":[{{"where":{{"href_matches":"/work/*"}},"eagerness":"moderate"}}],"prefetch":[{{"where":{{"href_matches":"/"}},"eagerness":"moderate"}}]}}</script>
 </head>
 <body>
 """
@@ -281,10 +281,13 @@ def build_home():
     for n, j in enumerate(JOBS):
         feat = bool(j.get("feature"))
         clip = "preview-wide.mp4" if feat else "preview.mp4"
+        tall = ""
+        if feat and not os.path.exists(os.path.join(ROOT, "static", "img", j["id"], clip)):
+            clip, tall = "preview.mp4", ' class="tall"'   # no wide clip yet: crop the portrait one to fit the big tile
         has_clip = os.path.exists(os.path.join(ROOT, "static", "img", j["id"], clip))
         st = clip_start(j["id"], clip)
         start_attr = f' data-s="{st}"' if st is not None else ""
-        video = (f'<video src="/static/img/{j["id"]}/{clip}"{start_attr} muted loop playsinline preload="none" aria-hidden="true"></video>'
+        video = (f'<video{tall} src="/static/img/{j["id"]}/{clip}"{start_attr} muted loop playsinline preload="none" aria-hidden="true"></video>'
                  if has_clip else "")
         alt = f"{j['client']}, {j['project']}"
         if feat:
