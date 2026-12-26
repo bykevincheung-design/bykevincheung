@@ -110,7 +110,7 @@ def head(title, desc, image, path, kind="website", schema=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="expect" href="#vt-ready" blocking="render">
-<script>(function(){{try{{var p=location.pathname;if(p.indexOf('/work/')<0&&(p.slice(-1)==='/'||p.slice(-10)==='index.html')&&!sessionStorage.getItem('intro-done')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');}}catch(e){{}}}})();</script>
+<script>(function(){{try{{var p=location.pathname;if(p.indexOf('/work/')<0&&(p.slice(-1)==='/'||p.slice(-10)==='index.html')&&!sessionStorage.getItem('intro-done')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{document.documentElement.classList.add('intro');var l=document.createElement('link');l.rel='preload';l.as='script';l.href='/static/vendor/gsap.min.js?v=3.15.1';document.head.appendChild(l);}}}}catch(e){{}}}})();</script>
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE_URL}{path}">
@@ -363,16 +363,16 @@ def build_home():
     html += header(True)
     html += f"""<main id="top">
 <h1 class="visually-hidden">{e(S['name'])}, Production Manager, Producer and Fixer, London</h1>
-<section class="reel" aria-label="Showreel">
-<link rel="preload" as="image" href="/static/reel/poster-m.jpg" media="(max-width: 700px)" fetchpriority="high">
-<link rel="preload" as="image" href="/static/reel/poster.jpg" media="(min-width: 701px)" fetchpriority="high">
+<section class="reel" aria-label="Showreel" data-stack="adidas-predator lucozade-aj adidas-originals-sport levis-mclaren jungle-gap gentle-monster skepta-pandoras-box">
+<link rel="preload" as="image" href="/static/reel/poster-v2-m.jpg" media="(max-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" href="/static/reel/poster-v2.jpg" media="(min-width: 701px)" fetchpriority="high">
 <video class="reel-v" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-<source src="/static/reel/reel-600x750-av1.mp4" type='video/mp4; codecs="av01.0.04M.08"' media="(max-width: 700px)">
-<source src="/static/reel/reel-600x750.mp4" type="video/mp4" media="(max-width: 700px)">
-<source src="/static/reel/reel-1280-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
-<source src="/static/reel/reel-1280.mp4" type="video/mp4">
+<source src="/static/reel/reel-600x750-av1.mp4#t=1.28" type='video/mp4; codecs="av01.0.04M.08"' media="(max-width: 700px)">
+<source src="/static/reel/reel-600x750.mp4#t=1.28" type="video/mp4" media="(max-width: 700px)">
+<source src="/static/reel/reel-1280-av1.mp4#t=1.28" type='video/mp4; codecs="av01.0.05M.08"'>
+<source src="/static/reel/reel-1280.mp4#t=1.28" type="video/mp4">
 </video>
-<script>(function(v){{v.poster=matchMedia('(max-width: 700px)').matches?'/static/reel/poster-m.jpg':'/static/reel/poster.jpg';}})(document.currentScript.previousElementSibling);</script>
+<script>(function(v){{v.poster=matchMedia('(max-width: 700px)').matches?'/static/reel/poster-v2-m.jpg':'/static/reel/poster-v2.jpg';}})(document.currentScript.previousElementSibling);</script>
 <div class="reel-cap wrap"><span class="reel-name">Kevin Cheung</span><span class="reel-role">Production Manager, Producer <em>&amp;</em> Fixer, London</span></div>
 <a class="reel-down mono" href="#work">Selected work ↓</a>
 </section>
@@ -523,9 +523,9 @@ def main():
         f.write(head("Page not found · " + S["name"], "Page not found", "/static/share.jpg", "/404")
                 + header(False)
                 + '<main id="top" class="lost">'
-                '<video class="lost-v" autoplay muted loop playsinline poster="/static/reel/poster.jpg" aria-hidden="true">'
-                '<source src="/static/reel/reel-600x750.mp4" type="video/mp4" media="(max-width: 700px)">'
-                '<source src="/static/reel/reel-1280.mp4" type="video/mp4"></video>'
+                '<video class="lost-v" autoplay muted loop playsinline poster="/static/reel/poster-v2.jpg" aria-hidden="true">'
+                '<source src="/static/reel/reel-600x750.mp4#t=1.28" type="video/mp4" media="(max-width: 700px)">'
+                '<source src="/static/reel/reel-1280.mp4#t=1.28" type="video/mp4"></video>'
                 '<div class="wrap lost-in"><span class="mono lost-k">Error 404 · Scene missing</span>'
                 '<h1 class="lost-t">Cut.</h1>'
                 '<p class="lost-s">This page has moved, or it was never in the edit.</p>'

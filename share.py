@@ -78,8 +78,8 @@ def main():
             continue
         card(src, j["client"], j["project"], os.path.join(d, "share.jpg"), j.get("feature_y", 0.45))
         print("ok", j["id"])
-    card(os.path.join(ROOT, "static", "reel", "poster.jpg"), "Kevin Cheung",
-         "Production Manager, Producer & Fixer, London", os.path.join(ROOT, "static", "share.jpg"), 0.4)
+    card(os.path.join(IMG, "jungle-gap", "hero.jpg"), "Kevin Cheung",
+         "Production Manager, Producer & Fixer, London", os.path.join(ROOT, "static", "share.jpg"), 0.35)
     print("ok home")
 
 

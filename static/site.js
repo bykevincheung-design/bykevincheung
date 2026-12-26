@@ -615,161 +615,63 @@ var Decode = (function () {
   return { flip: flip, decode: decode, split: split };
 })();
 
-// 1. Homepage intro: the reel opens like data loading in. Rows of production readouts type in and tick over
-//    (timecode, frame rate, campaign count, London coordinates, a load percentage), then drop away,
-//    leaving your roles in place while your name flips in. Once per visit, under two seconds.
-(function () {
-  var root = document.documentElement;
-  var reel = document.querySelector('.reel');
-  if (!reel || !root.classList.contains('intro')) return;
-  var variant = (location.search.match(/intro=([abc])/) || [])[1] || 'a';
-  if (variant !== 'a') return;
-  try { sessionStorage.setItem('intro-done', '1'); } catch (e) {}
-  var mobile = innerWidth < 700;
-  var cols = mobile ? 3 : 6, rows = mobile ? 16 : 12;
-  var wordRow = mobile ? rows - 6 : rows - 3;
-  var words = mobile
-    ? [[wordRow, 0, 'Production Manager', 3], [wordRow + 1, 0, 'Producer', 3], [wordRow + 2, 0, 'Fixer', 3], [wordRow + 3, 0, 'London', 3]]
-    : [[wordRow, 0, 'Production Manager', 2], [wordRow, 2, 'Producer', 1], [wordRow, 3, 'Fixer', 1], [wordRow, 4, 'London', 2]];
-  // brands you've worked with, mixed through a sheet of countdown numbers
-  var brands = ['Nike', 'Chanel', 'adidas', 'Apple', 'Jaeger-LeCoultre', 'Burberry', "Levi's", 'McLaren',
-    'Primark', 'Moncler', 'Bvlgari', 'Arsenal', 'Gentle Monster', 'Williams F1', 'Puma', 'Lucozade', 'Gap',
-    'Corteiz', 'Atlassian', 'New Era', 'Aston Martin', 'Ocado', 'C.P. Company', 'OUAI', 'Axel Arigato', 'Vogue',
-    'Interview', 'Camperlab', 'GlenDronach', 'Ottolinger', 'Mowalola', 'Coldplay'];
-  var bi = 0;
-  function p3(n) { return ('00' + Math.max(0, n)).slice(-3); }
-  var feeds = [
-    function (r, c, el) { el.dataset.v = (el.dataset.v || (199 - c * 31 - r * 2)) - (Math.random() < .5 ? 1 : 0); return p3(+el.dataset.v); },
-    function (r, c, el) { return el.dataset.b || (el.dataset.b = brands[bi++ % brands.length]); }
-  ];
-  var sheet = document.createElement('div');
-  sheet.className = 'reel-code mono';
-  sheet.setAttribute('aria-hidden', 'true');
-  sheet.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
-  sheet.style.gridTemplateRows = 'repeat(' + rows + ', 1fr)';
-  var cells = [], wordEls = [];
-  for (var r = 0; r < rows; r++) {
-    var c = 0;
-    while (c < cols) {
-      var w = null;
-      words.forEach(function (x) { if (x[0] === r && x[1] === c) w = x; });
-      var el = document.createElement('span');
-      if (w) {
-        el.textContent = w[2]; el.className = 'rc-word'; el.style.gridColumn = 'span ' + w[3];
-        wordEls.push(el); c += w[3];
-      } else {
-        var f = ((r * 5 + c * 3) % 7 < 3) ? 1 : 0;   // a little under half the cells are brands
-        el.dataset.f = f; el.dataset.r = r; el.dataset.c = c; el.className = 'rc-cell' + (f ? ' rc-brand' : '');
-        el.style.visibility = 'hidden';
-        cells.push(el); c += 1;
-      }
-      el.dataset.row = r;
-      sheet.appendChild(el);
-    }
-  }
-  reel.appendChild(sheet);
-  function paint(el) { el.textContent = feeds[el.dataset.f](+el.dataset.r, +el.dataset.c, el); }
-  cells.forEach(paint);
-  wordEls.forEach(function (el) { el.style.visibility = 'hidden'; });
-
-  // 0 to 0.45s: rows load in from the top, like a readout filling
-  var rowStep = 450 / rows;
-  for (var rr = 0; rr < rows; rr++) (function (rr) {
-    setTimeout(function () {
-      sheet.querySelectorAll('[data-row="' + rr + '"]').forEach(function (el) {
-        el.style.visibility = '';
-        if (el.classList.contains('rc-brand')) Decode.decode(el, 0, 260);   // brand names resolve out of digits
-      });
-    }, rr * rowStep);
-  })(rr);
-  // live values tick while loading
-  var live = setInterval(function () {
-    cells.forEach(function (el) { if (!el.dataset.gone && el.dataset.f === '0') paint(el); });
-  }, 50);
-  // 0.75 to 1.35s: readouts drop out at random, roles stay
-  setTimeout(function () {
-    var order = cells.slice().sort(function () { return Math.random() - .5; });
-    var step = 600 / order.length;
-    order.forEach(function (el, i) {
-      setTimeout(function () {
-        el.dataset.gone = '1';
-        var t = el.textContent;
-        el.textContent = t.replace(/\S/g, function (ch) { return Math.random() < .5 ? ' ' : ch; });
-        setTimeout(function () { el.textContent = ''; }, 90 + Math.random() * 120);
-      }, i * step);
-    });
-  }, 750);
-  // 1.2s: name flips in, role line rises, roles and sheet fade
-  setTimeout(function () {
-    root.classList.remove('intro');
-    Decode.flip(document.querySelector('.reel-name'), 0);
-    var role = document.querySelector('.reel-role');
-    if (role) role.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: 350, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
-  }, 1200);
-  setTimeout(function () { clearInterval(live); sheet.classList.add('rc-out'); }, 1500);
-  setTimeout(function () { sheet.remove(); }, 2600);
-})();
-
-// Intro variants B (terminal readout) and C (slate), for comparison
+// 1. Homepage intro: campaign stills stack up between KEVIN and CHEUNG, then burst outwards while the reel,
+//    the last card in the pile, grows to fill the screen. Once per visit, about two seconds. Any scroll, tap or
+//    key hurries it along, and on a slow connection it is skipped. Stills are listed in data-stack on .reel (build.py).
 (function () {
   var root = document.documentElement, reel = document.querySelector('.reel');
   if (!reel || !root.classList.contains('intro')) return;
-  var variant = (location.search.match(/intro=([abc])/) || [])[1] || 'a';
-  if (variant === 'a') return;
   try { sessionStorage.setItem('intro-done', '1'); } catch (e) {}
-  function p2(n) { return ('0' + n).slice(-2); }
-  var t0 = performance.now();
-  function tc() { var f = Math.floor((performance.now() - t0) / 40); return p2(0) + ':' + p2(0) + ':' + p2(Math.floor(f / 25) % 60) + ':' + p2(f % 25); }
-  var box = document.createElement('div');
-  box.className = 'reel-code mono intro-' + variant;
-  box.setAttribute('aria-hidden', 'true');
+  var ids = (reel.dataset.stack || '').split(' ').filter(Boolean);
+  var dir = [[-.95, -.7], [.9, -.8], [-1, .35], [1, .4], [-.5, 1], [.45, 1], [.15, -1.1]];   // where each still flies
+  var tilt = [-5, 4, -3, 5, -4, 3, 0];
+  var name = reel.querySelector('.reel-name'), role = reel.querySelector('.reel-role');
+  var box = document.createElement('div'), tl = null, over = false;
+  box.className = 'stk'; box.setAttribute('aria-hidden', 'true');
+  var ims = ids.map(function (id) { var im = new Image(); im.alt = ''; im.src = '/static/img/' + id + '/card-450.webp'; box.appendChild(im); return im; });
+  var L = document.createElement('span'), R = document.createElement('span');
+  L.textContent = 'Kevin'; R.textContent = 'Cheung'; box.appendChild(L); box.appendChild(R);
   reel.appendChild(box);
-  function finish(at) {
-    setTimeout(function () {
-      root.classList.remove('intro');
-      Decode.flip(document.querySelector('.reel-name'), 0);
-      var role = document.querySelector('.reel-role');
-      if (role) role.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: 350, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
-    }, at);
-    setTimeout(function () { box.classList.add('rc-out'); }, at + 300);
-    setTimeout(function () { box.remove(); }, at + 1400);
+
+  function finish() {
+    if (over) return; over = true;
+    if (tl) tl.kill();
+    root.classList.remove('intro');
+    [reel, name, role].forEach(function (el) { ['--t', '--s', 'opacity', 'visibility', 'transform', 'translate', 'rotate', 'scale', 'clip-path'].forEach(function (p) { el.style.removeProperty(p); }); });
+    reel.querySelector('.reel-cap').style.opacity = '';
+    box.remove();
+    ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach(function (n) { removeEventListener(n, hurry); });
   }
-  if (variant === 'b') {
-    // Terminal: lines type in at the bottom left, values tick, then clear to leave the roles
-    var load = 0;
-    var lines = [
-      function () { return 'Loading showreel ' + ('00' + Math.min(100, load | 0)).slice(-3) + '%'; },
-      function () { return 'TC ' + tc() + '  ·  25 fps'; },
-      function () { return '34 campaigns  ·  2018 to 2026'; },
-      function () { return 'London  ·  51.5072 N  0.1276 W'; }
-    ];
-    var els = lines.map(function () { var d = document.createElement('div'); d.className = 'tl'; box.appendChild(d); return d; });
-    var roles = document.createElement('div'); roles.className = 'rc-word tl-roles'; roles.textContent = 'Production Manager  ·  Producer  ·  Fixer'; roles.style.visibility = 'hidden'; box.appendChild(roles);
-    var shown = 0;
-    var tick = setInterval(function () { load = Math.min(100, load + 8 + Math.random() * 6); els.forEach(function (el, i) { if (i < shown && !el.dataset.gone) el.textContent = lines[i](); }); }, 45);
-    els.forEach(function (el, i) { setTimeout(function () { shown = i + 1; el.textContent = lines[i](); }, i * 160); });
-    setTimeout(function () { roles.style.visibility = ''; Decode.decode(roles, 0, 380); }, 700);
-    setTimeout(function () { els.forEach(function (el, i) { setTimeout(function () { el.dataset.gone = 1; el.classList.add('tl-gone'); }, i * 70); }); }, 1050);
-    setTimeout(function () { clearInterval(tick); }, 1500);
-    finish(1250);
-  } else {
-    // Slate: a clapperboard readout in the centre decodes, then collapses to the roles
-    var rows = [['Prod', 'Kevin Cheung'], ['Roll', '034'], ['Scene', '01'], ['Take', '01'], ['Date', '2018 to 2026'], ['TC', '']];
-    var grid = document.createElement('div'); grid.className = 'slate';
-    rows.forEach(function (r) {
-      var k = document.createElement('span'); k.className = 'sl-k'; k.textContent = r[0];
-      var v = document.createElement('span'); v.className = 'sl-v'; v.textContent = r[1] || tc();
-      grid.appendChild(k); grid.appendChild(v);
-    });
-    box.appendChild(grid);
-    var tcEl = grid.querySelectorAll('.sl-v')[5];
-    var tick2 = setInterval(function () { tcEl.textContent = tc(); }, 40);
-    [].slice.call(grid.querySelectorAll('.sl-v')).slice(0, 5).forEach(function (v, i) { Decode.decode(v, i * 70, 420); });
-    var roles2 = document.createElement('div'); roles2.className = 'rc-word sl-roles'; roles2.textContent = 'Production Manager  ·  Producer  ·  Fixer'; roles2.style.visibility = 'hidden'; box.appendChild(roles2);
-    setTimeout(function () { grid.classList.add('sl-out'); roles2.style.visibility = ''; Decode.decode(roles2, 0, 380); }, 850);
-    setTimeout(function () { clearInterval(tick2); }, 1400);
-    finish(1250);
+  function hurry() { if (tl) tl.timeScale(4); }
+
+  function play() {
+    if (over) return;
+    var W = reel.clientWidth, H = reel.clientHeight, w = ims[0].offsetWidth, h = ims[0].offsetHeight, gap = Math.max(12, W * .018);
+    gsap.set(L, { left: W / 2 - w / 2 - gap - L.offsetWidth, yPercent: -50 });
+    gsap.set(R, { left: W / 2 + w / 2 + gap, yPercent: -50 });
+    tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: finish });
+    tl.fromTo(L, { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: .35 }, 0)
+      .fromTo(R, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: .35 }, 0)
+      .fromTo(ims, { autoAlpha: 0 }, { autoAlpha: 1, duration: .05, stagger: .1, ease: 'none' }, .05)
+      .fromTo(ims, { scale: 1.16, x: 0, y: 0, rotation: function (i) { return tilt[i % 7]; } }, { scale: 1, duration: .22, stagger: .1 }, .05)
+      .addLabel('open', .95)
+      .to(ims, { x: function (i) { return dir[i % 7][0] * (W / 2 + w) * 1.35; }, y: function (i) { return dir[i % 7][1] * (H / 2 + h) * 1.35; },
+        rotation: function (i) { return tilt[i % 7] * 3; }, scale: 1.2, duration: .7, stagger: .012, ease: 'power2.in' }, 'open')
+      .to(L, { x: -W * .25, autoAlpha: 0, duration: .4, ease: 'power2.in' }, 'open')
+      .to(R, { x: W * .25, autoAlpha: 0, duration: .4, ease: 'power2.in' }, 'open')
+      .fromTo(reel, { '--t': (H - h) / 2 + 'px', '--s': (W - w) / 2 + 'px' }, { '--t': '0px', '--s': '0px', duration: .85, ease: 'expo.inOut', immediateRender: false }, 'open')
+      .set('.reel-cap', { opacity: 1, transition: 'none' }, 'open+=.4')
+      .fromTo(name, { yPercent: 105, clipPath: 'inset(-10% -5% 105% -5%)' }, { yPercent: 0, clipPath: 'inset(-10% -5% -10% -5%)', duration: .7 }, 'open+=.5')
+      .fromTo(role, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .5 }, 'open+=.65');
+    ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach(function (n) { addEventListener(n, hurry, { passive: true }); });
   }
+
+  var lib = new Promise(function (ok, no) {
+    var s = document.createElement('script'); s.src = '/static/vendor/gsap.min.js?v=3.15.1'; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+  });
+  var ready = Promise.all([lib, document.fonts ? document.fonts.ready : 0].concat(ims.map(function (im) { return im.decode(); })));
+  var late = new Promise(function (ok, no) { setTimeout(no, 1800); });
+  Promise.race([ready, late]).then(play).catch(finish);
 })();
 
 // 2. Campaign pages: the client name flips in and the details decode out of digits
@@ -852,7 +754,11 @@ var Decode = (function () {
 // The showreel only plays while you can see it, so scrolling the grid isn't also decoding video
 (function () {
   var v = document.querySelector('.reel-v');
-  if (!v || !('IntersectionObserver' in window)) return;
+  if (!v) return;
+  // starts at the second shot (#t=1.28 in the file address); this covers browsers that ignore that
+  function skipFirst() { if (v.currentTime < 1.2) v.currentTime = 1.28; }
+  if (v.readyState) skipFirst(); else v.addEventListener('loadedmetadata', skipFirst, { once: true });
+  if (!('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
   }).observe(v);
