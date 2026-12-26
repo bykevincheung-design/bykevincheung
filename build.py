@@ -224,6 +224,13 @@ def credit_pairs(j):
         f'<span class="tc"><span class="tc-l">{e(l)}</span><span class="tc-v">{short_role(v) if l == "Role" else e(v)}</span></span>' for l, v in pairs) + "</span>"
 
 
+def title_units(name):
+    """Rough width of the longest word in a campaign title, in average letters, so phones can size it to fit."""
+    wide = {"M": 1.35, "W": 1.35, "I": .45, ".": .4, "'": .3, "\u2019": .3}
+    words = name.upper().replace("\u2011", "- ").split()
+    return round(max(sum(wide.get(c, 1) for c in w) for w in words), 2)
+
+
 def short_role(v):
     # "Production Manager" becomes "Prod Manager" on phones
     return e(v).replace("Production Manager", 'Prod<span class="long">uction</span> Manager')
@@ -364,15 +371,15 @@ def build_home():
     html += f"""<main id="top">
 <h1 class="visually-hidden">{e(S['name'])}, Production Manager, Producer and Fixer, London</h1>
 <section class="reel" aria-label="Showreel" data-stack="adidas-predator lucozade-aj adidas-originals-sport levis-mclaren jungle-gap gentle-monster skepta-pandoras-box">
-<link rel="preload" as="image" href="/static/reel/poster-v2-m.jpg" media="(max-width: 700px)" fetchpriority="high">
-<link rel="preload" as="image" href="/static/reel/poster-v2.jpg" media="(min-width: 701px)" fetchpriority="high">
+<link rel="preload" as="image" href="/static/reel/poster-v8-m.jpg" media="(max-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" href="/static/reel/poster-v8.jpg" media="(min-width: 701px)" fetchpriority="high">
 <video class="reel-v" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-<source src="/static/reel/reel-600x750-av1.mp4#t=1.28" type='video/mp4; codecs="av01.0.04M.08"' media="(max-width: 700px)">
-<source src="/static/reel/reel-600x750.mp4#t=1.28" type="video/mp4" media="(max-width: 700px)">
-<source src="/static/reel/reel-1280-av1.mp4#t=1.28" type='video/mp4; codecs="av01.0.05M.08"'>
-<source src="/static/reel/reel-1280.mp4#t=1.28" type="video/mp4">
+<source src="/static/reel/reel-v8-600x750-av1.mp4" type='video/mp4; codecs="av01.0.04M.08"' media="(max-width: 700px)">
+<source src="/static/reel/reel-v8-600x750.mp4" type="video/mp4" media="(max-width: 700px)">
+<source src="/static/reel/reel-v8-1280-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+<source src="/static/reel/reel-v8-1280.mp4" type="video/mp4">
 </video>
-<script>(function(v){{v.poster=matchMedia('(max-width: 700px)').matches?'/static/reel/poster-v2-m.jpg':'/static/reel/poster-v2.jpg';}})(document.currentScript.previousElementSibling);</script>
+<script>(function(v){{v.poster=matchMedia('(max-width: 700px)').matches?'/static/reel/poster-v8-m.jpg':'/static/reel/poster-v8.jpg';}})(document.currentScript.previousElementSibling);</script>
 <div class="reel-cap wrap"><span class="reel-name">Kevin Cheung</span><span class="reel-role">Production Manager, Producer <em>&amp;</em> Fixer, London</span></div>
 <a class="reel-down mono" href="#work">Selected work ↓</a>
 </section>
@@ -463,7 +470,7 @@ def build_job(i):
     html += f"""<main id="top" class="job-page" data-prev="/work/{pv['id']}/" data-next="/work/{n['id']}/">
 <section class="wrap job-head">
 <div class="mono muted">{e(j['type'])} · {e(j['year'])}</div>
-<h1 class="job-title">{e(j['client'])}</h1>
+<h1 class="job-title" style="--ch:{title_units(j['client'])}">{e(j['client']).replace(chr(0x2011), '-')}</h1>
 <p class="job-sub">{e(j['project'])}</p>
 <div class="job-meta mono"><span><span class="muted">Production company </span>{e(j['production'])}</span>{f'<span><span class="muted">Producer </span>{e(j["producer"])}</span>' if j.get('producer') else ''}<span><span class="muted">Role </span>{e(j['role'])}</span></div>
 </section>
@@ -523,9 +530,9 @@ def main():
         f.write(head("Page not found · " + S["name"], "Page not found", "/static/share.jpg", "/404")
                 + header(False)
                 + '<main id="top" class="lost">'
-                '<video class="lost-v" autoplay muted loop playsinline poster="/static/reel/poster-v2.jpg" aria-hidden="true">'
-                '<source src="/static/reel/reel-600x750.mp4#t=1.28" type="video/mp4" media="(max-width: 700px)">'
-                '<source src="/static/reel/reel-1280.mp4#t=1.28" type="video/mp4"></video>'
+                '<video class="lost-v" autoplay muted loop playsinline poster="/static/reel/poster-v8.jpg" aria-hidden="true">'
+                '<source src="/static/reel/reel-v8-600x750.mp4" type="video/mp4" media="(max-width: 700px)">'
+                '<source src="/static/reel/reel-v8-1280.mp4" type="video/mp4"></video>'
                 '<div class="wrap lost-in"><span class="mono lost-k">Error 404 · Scene missing</span>'
                 '<h1 class="lost-t">Cut.</h1>'
                 '<p class="lost-s">This page has moved, or it was never in the edit.</p>'

@@ -1,1382 +1,1405 @@
 {
-  "name": "Kevin Cheung",
-  "intro": "Production Manager · Producer · Fixer",
-  "clients": [
-    "Apple",
-    "Nike",
-    "Chanel",
-    "Burberry",
-    "adidas",
-    "Moncler",
-    "Jaeger‑LeCoultre",
-    "Coldplay"
-  ],
-  "about": [
-    "Kevin Cheung is a London‑based Production Manager, Producer and Fixer working across commercials, fashion, music and live events. He has delivered work for Nike, Apple, Chanel, adidas and Jaeger‑LeCoultre, with directors including Gabriel Moses, Rankin and Jordan Hemingway.",
-    "He is committed to inclusive sets and to greater representation in the industry, particularly for the British East and Southeast Asian (BESEA) community."
-  ],
-  "about_photo": "/static/img/about/kevin.jpg",
-  "services": [
-    {
-      "title": "Service production",
-      "text": "Full‑scale productions for international teams shooting in London and across the UK. Crew, locations, kit, budgets and on‑set management handled end to end, through gwei.lo studios."
-    },
-    {
-      "title": "Live & events",
-      "text": "Pop‑ups, shows and live sessions, from OUAI at Battersea Power Station to Fred again.. on a rooftop."
-    }
-  ],
-  "cv": "/cv",
-  "instagram": "https://www.instagram.com/bykevincheung/",
-  "agent": {
-    "name": "Chapters People",
-    "email": "camille@chapterspeople.co.uk",
-    "phone": "+44 20 8747 1203",
-    "url": "https://chapterspeople.co.uk"
+ "name": "Kevin Cheung",
+ "intro": "Production Manager · Producer · Fixer",
+ "clients": [
+  "Apple",
+  "Nike",
+  "Chanel",
+  "Burberry",
+  "adidas",
+  "Moncler",
+  "Jaeger‑LeCoultre",
+  "Coldplay"
+ ],
+ "about": [
+  "Kevin Cheung is a London‑based Production Manager, Producer and Fixer working across commercials, fashion, music and live events. He has delivered work for Nike, Apple, Chanel, adidas and Jaeger‑LeCoultre, with directors including Gabriel Moses, Rankin and Jordan Hemingway.",
+  "He is committed to inclusive sets and to greater representation in the industry, particularly for the British East and Southeast Asian (BESEA) community."
+ ],
+ "about_photo": "/static/img/about/kevin.jpg",
+ "services": [
+  {
+   "title": "Service production",
+   "text": "Full‑scale productions for international teams shooting in London and across the UK. Crew, locations, kit, budgets and on‑set management handled end to end, through gwei.lo studios."
   },
-  "email": "bykevincheung@gmail.com",
-  "studio": [
-    "Netil Corner, Studio 129",
-    "2 Bocking Street",
-    "London E8 3ZD"
-  ],
-  "jobs": [
+  {
+   "title": "Live & events",
+   "text": "Pop‑ups, shows and live sessions, from OUAI at Battersea Power Station to Fred again.. on a rooftop."
+  }
+ ],
+ "cv": "/cv",
+ "instagram": "https://www.instagram.com/bykevincheung/",
+ "agent": {
+  "name": "Chapters People",
+  "email": "camille@chapterspeople.co.uk",
+  "phone": "+44 20 8747 1203",
+  "url": "https://chapterspeople.co.uk"
+ },
+ "email": "bykevincheung@gmail.com",
+ "studio": [
+  "Netil Corner, Studio 129",
+  "2 Bocking Street",
+  "London E8 3ZD"
+ ],
+ "jobs": [
+  {
+   "id": "adidas-predator",
+   "year": "2026",
+   "client": "adidas",
+   "project": "Predator ft. David Beckham",
+   "director": "Thomas Van Kristen",
+   "production": "Jook Studio",
+   "producer": "Jackson Forsythe",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "In October 2001, David Beckham curled in a last‑minute free kick against Greece and sent England to the World Cup. For his new Predator we got him into a studio in Park Royal to recreate it. Shooting on 16mm is always an added challenge, and on a short turnaround even more so, but we felt it was worth it. It ended up being one of my favourite shoots of the year.",
+   "film": "https://vimeo.com/1234343338",
+   "gallery": [
     {
-      "id": "adidas-predator",
-      "year": "2026",
-      "client": "adidas",
-      "project": "Predator ft. David Beckham",
-      "director": "Thomas Van Kristen",
-      "production": "Jook Studio",
-      "producer": "Jackson Forsythe",
-      "role": "Production Manager",
-      "type": "Commercial",
-      "about": "In October 2001, David Beckham curled in a last‑minute free kick against Greece and sent England to the World Cup. For his new Predator we got him into a studio in Park Royal to recreate it. Shooting on 16mm is always an added challenge, and on a short turnaround even more so, but we felt it was worth it. It ended up being one of my favourite shoots of the year.",
-      "film": "https://vimeo.com/1234343338",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": false,
-      "feature": true,
-      "feature_y": 0.4,
-      "credits": {
-        "agency": "ATTTD Studios",
-        "dp": "Sam Hooper",
-        "production_designer": "Julia Dias",
-        "first_ad": "Paul McCann",
-        "stylist": "Chris Brown"
-      }
+     "src": "1.jpg",
+     "shape": "landscape"
     },
     {
-      "id": "skepta-pandoras-box",
-      "year": "2026",
-      "client": "Skepta",
-      "project": "Pandora's Box",
-      "director": "Hugh Mulhern",
-      "production": "Object & Animal",
-      "producer": "Harvey Moore",
-      "role": "Production Manager",
-      "type": "Music",
-      "about": "We were in Peckham Liberal Club from 8am, filling it with snooker players, dancers and two blokes mid‑argument. Then Skepta walks in, and it’s just him, a mirror and a nod to La Haine, with six rolls of 16mm to catch it on.",
-      "film": "https://vimeo.com/1244851636",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "feature_in": [
-        "Music"
-      ],
-      "credits": {
-        "dp": "Elliot Holbrow",
-        "production_designer": "Julia Dias",
-        "first_ad": "Ali Copland",
-        "stylist": "Jake Hunte"
-      }
+     "src": "2.jpg",
+     "shape": "landscape"
     },
     {
-      "id": "nike-pnp",
-      "year": "2026",
-      "client": "Nike London x PNP",
-      "project": "Campaign",
-      "director": "Blackwall",
-      "production": "Untold Studios",
-      "producer": "Freddie Barrass",
-      "role": "Production Manager",
-      "type": "Commercial",
-      "about": "Shot on the top floor of the Truman Brewery, with the crew, the set and a Scorpio crane all going up in one tiny goods lift.",
-      "film": "https://vimeo.com/1253859577",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "4.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "5.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "6.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "agency": "Pastdown",
-        "dp": "Spike Morris",
-        "production_designer": "Wyndham Harris",
-        "first_ad": "Jack Green",
-        "stylist": "Zakir Khan"
-      }
-    },
-    {
-      "id": "lucozade-aj",
-      "year": "2026",
-      "client": "Lucozade",
-      "project": "Fuelling AJ’s Fight",
-      "director": "Shamil Tanna",
-      "director_label": "Photographer",
-      "production": "Sticker Studios",
-      "producer": "Sam Page-Jones",
-      "role": "Production Manager",
-      "type": "Commercial",
-      "about": "Anthony Joshua ahead of his fight with Tyson Fury, with a real flame in his eye.",
-      "film": "",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "4.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": false,
-      "credits": {
-        "agency": "Dark Horses",
-        "talent": "Anthony Joshua",
-        "first_ad": "Gabriel O’Donohoe",
-        "stylist": "Pia Gloria"
-      }
-    },
-    {
-      "id": "jaeger-lecoultre",
-      "year": "2026",
-      "client": "Jaeger‑LeCoultre",
-      "project": "Master of Precision ft. Robert Pattinson",
-      "director": "Quentin Deronzier",
-      "production": "LaPac",
-      "producer": "Ersan Beskardes",
-      "role": "Production Manager",
-      "type": "Commercial",
-      "about": "The set was full of mirrors, which made every one of us a potential extra. So the whole crew came in black and disappeared, and Robert Pattinson got his first Jaeger‑LeCoultre campaign to himself.",
-      "film": "https://vimeo.com/1228351694",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "dp": "Simon Chaudoir",
-        "production_designer": "Sarah Asmail",
-        "first_ad": "Sacha Marden"
-      }
-    },
-    {
-      "id": "chanel-vogue",
-      "year": "2024",
-      "client": "Chanel x Vogue",
-      "project": "No.5 Drops",
-      "director": "Ebeneza Blanche",
-      "production": "Smuggler",
-      "producer": "Sidney Arthur",
-      "role": "Production Manager",
-      "type": "Fashion",
-      "about": "Six cast and a fisheye lens in a padded cream room, made with Vogue for the N°5 L’Eau Drop.",
-      "film": "https://vimeo.com/993167846",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "agency": "Condé Nast",
-        "talent": "Luka Sabbat, Phoebe Tonkin",
-        "dp": "Sam Meyer",
-        "production_designer": "Zach Apo‑Tsang",
-        "first_ad": "Tom Wynborne",
-        "stylist": "Makram Bitar"
-      }
-    },
-    {
-      "id": "levis-mclaren",
-      "year": "2024",
-      "client": "Levi’s x McLaren Racing",
-      "project": "Campaign Stills",
-      "director": "Liam MacRae",
-      "production": "Lafour Studios",
-      "producer": "Chiara Lafour",
-      "role": "Production Manager",
-      "type": "Fashion",
-      "about": "Levi’s does 1980s McLaren, shot at the McLaren Technology Centre in Woking.",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "film": "",
-      "credits": {
-        "dp": "Gilles O’Kane",
-        "production_designer": "James Middleton",
-        "first_ad": "Chris Malin",
-        "stylist": "Brian Boa"
-      }
-    },
-    {
-      "id": "adidas-originals-sport",
-      "year": "2026",
-      "client": "adidas Originals",
-      "project": "Work It ft. Tate McRae",
-      "director": "Alana O’Herlihy",
-      "production": "GentleForces",
-      "producer": "",
-      "role": "Producer",
-      "type": "Fashion",
-      "about": "Tate McRae, Emilia Mernes and volleyball player Harper Murray launching Originals Sport.",
-      "film": "https://vimeo.com/1215514075",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true,
-      "feature": true,
-      "feature_y": 0.5
-    },
-    {
-      "id": "levis-mclaren-film",
-      "year": "2024",
-      "client": "Levi’s x McLaren Racing",
-      "project": "Pit Stop",
-      "director": "Liam MacRae",
-      "production": "Lafour Studios",
-      "producer": "Chiara Lafour",
-      "role": "Production Manager",
-      "type": "Commercial",
-      "about": "A pit stop crew in head‑to‑toe Levi’s denim, filmed at McLaren HQ in three hours.",
-      "film": "https://vimeo.com/979999825/7395f63d93",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true,
-      "feature": true,
-      "feature_y": 0.5,
-      "credits": {
-        "dp": "Gilles O’Kane",
-        "production_designer": "James Middleton",
-        "first_ad": "Chris Malin",
-        "stylist": "Brian Boa"
-      }
-    },
-    {
-      "id": "burberry-blush",
-      "year": "2025",
-      "client": "Burberry",
-      "project": "What Makes You Blush?",
-      "director": "Jackson Forsythe",
-      "production": "Jook Studio",
-      "producer": "",
-      "role": "Producer",
-      "type": "Fashion",
-      "about": "A blush made to last whatever the weather, so we took it to Richmond Park in late October.",
-      "film": "https://vimeo.com/1151664556/bcbfe48085",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "agency": "MA+ Group",
-        "dp": "Jack Reynolds",
-        "first_ad": "Danny Rumbelow",
-        "stylist": "Edward Firth"
-      }
-    },
-    {
-      "id": "corteiz-new-era",
-      "year": "2026",
-      "client": "Corteiz x New Era",
-      "project": "Campaign",
-      "director": "Gabriel Moses",
-      "production": "gwei.lo studios",
-      "producer": "Rowan Mackintosh",
-      "role": "EP, Service",
-      "type": "Fashion",
-      "about": "Novelist reworks Bashy’s 2009 “Black Boys” for the return of grime’s “angry eyes” fitted.",
-      "film": "https://vimeo.com/1186328719",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "talent": "Novelist",
-        "dp": "Chris Ripley",
-        "production_designer": "Julia Dias",
-        "first_ad": "Billy French",
-        "stylist": "Javel"
-      }
-    },
-    {
-      "id": "primark",
-      "year": "2026",
-      "client": "Primark",
-      "project": "Shockingly Chic",
-      "director": "Folkert Verdoorn",
-      "production": "Magna Studios",
-      "producer": "Maya Dufeu",
-      "role": "Production Manager",
-      "type": "Commercial",
-      "about": "It starts like every perfume ad you’ve ever seen: helicopters, horses, someone looking moody on a beach. We took it to Cape Town and had people on the sand from 4am to make it look as expensive as possible. Then you find out every look is £12.",
-      "film": "https://vimeo.com/1178562452",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "stylist": "Lorna McGee"
-      }
-    },
-    {
-      "id": "gentle-monster",
-      "year": "2025",
-      "client": "Gentle Monster",
-      "project": "Bouquet Collection ft. FKA twigs",
-      "director": "Jordan Hemingway",
-      "production": "Object & Animal",
-      "producer": "Rowan Mackintosh",
-      "role": "Production Manager",
-      "type": "Fashion",
-      "about": "The job was a giant jungle greenhouse, and we were building it in the depths of winter. A cold snap came in, so the evenings went on trying to keep the plants alive long enough for FKA twigs and Jordan Hemingway to film a bud coming into bloom. It was a challenge with a great team, and a highlight of my year.",
-      "film": "https://vimeo.com/1156141653",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "dp": "Alex Barber",
-        "production_designer": "Joseph Bennett",
-        "first_ad": "Ty Hack",
-        "stylist": "Billy Lobos"
-      }
-    },
-    {
-      "id": "nike-styleby",
-      "year": "2024",
-      "client": "Nike",
-      "project": "StyleBy",
-      "director": "Leo & Suzie",
-      "production": "MOX London",
-      "producer": "",
-      "role": "Production Manager",
-      "type": "Commercial",
-      "about": "Holiday 24 for EMEA. Six talents styling Shox TL and Vomero 5 across a stadium, a track and the street.",
-      "film": "https://vimeo.com/1048573758",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true
-    },
-    {
-      "id": "fka-twigs",
-      "year": "2025",
-      "client": "FKA twigs",
-      "project": "Eusexua",
-      "director": "Éamonn Zeel Freel",
-      "production": "gwei.lo studios",
-      "producer": "",
-      "role": "Producer",
-      "type": "Music",
-      "about": "ASMR at 9am and a rave after lunch, all in one Hackney Wick unit for the Eusexua rollout.",
-      "film": "https://vimeo.com/1114208798",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "dp": "Marti Guiver",
-        "first_ad": "Freddie Wright",
-        "stylist": "Georgia Pendlebury"
-      }
-    },
-    {
-      "id": "nike-tech",
-      "year": "2024",
-      "client": "Nike",
-      "project": "Tech",
-      "director": "Uncanny",
-      "production": "MOX",
-      "producer": "Ersan Beskardes",
-      "role": "Production Manager",
-      "type": "Commercial",
-      "about": "A hooded crowd in Nike Tech, turned into moving blocks of colour by Uncanny.",
-      "film": "https://vimeo.com/1021007516",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true,
-      "feature": true,
-      "feature_y": 0.5,
-      "credits": {
-        "dp": "João de Botelho",
-        "production_designer": "Samuel Overs",
-        "first_ad": "Rose Lucas",
-        "stylist": "Mathew Josephs"
-      }
-    },
-    {
-      "id": "adidas-korea",
-      "year": "2024",
-      "client": "adidas Korea",
-      "project": "Under Pressure",
-      "director": "Woogie Kim",
-      "production": "Jook Studio",
-      "producer": "Jackson Forsythe",
-      "role": "Production Manager",
-      "type": "Commercial",
-      "about": "Son Heung‑min in the F50, adidas’s speed boot, at The Hive in north London.",
-      "film": "https://vimeo.com/1221094469",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "agency": "Mother",
-        "talent": "Son Heung‑min",
-        "dp": "Hyunwoo Nam",
-        "production_designer": "James Middleton",
-        "first_ad": "Ali Copland"
-      }
-    },
-    {
-      "id": "axel-arigato",
-      "year": "2025",
-      "client": "Axel Arigato",
-      "project": "Eris",
-      "director": "Juana Wein",
-      "production": "Jook Studio",
-      "producer": "Jackson Forsythe",
-      "role": "Production Manager",
-      "type": "Fashion",
-      "about": "Bea, Camille Jansen and Ana Roxanne, each in their own “psychological green room” with sculptures by Jon Buck.",
-      "film": "https://vimeo.com/1114212176",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "dp": "Jake Hunter",
-        "production_designer": "Julia Dias",
-        "first_ad": "George Cassavetti",
-        "stylist": "Karolina Brown"
-      }
-    },
-    {
-      "id": "bvlgari-yung",
-      "year": "2024",
-      "client": "Yung x Bvlgari",
-      "project": "New Gen",
-      "director": "Candice Lo",
-      "production": "Academy Films",
-      "producer": "",
-      "role": "Production Manager",
-      "type": "Commercial",
-      "about": "Four 30‑second portraits of young creatives for Bvlgari, plus a gameshow.",
-      "film": "https://vimeo.com/980502891",
-      "gallery": [],
-      "preview": true,
-      "credits": {
-        "dp": "Rui Jiang Ong",
-        "first_ad": "Keerthana Rajakulasingam",
-        "stylist": "Saif Hid"
-      }
-    },
-    {
-      "id": "mowalola",
-      "year": "2024",
-      "client": "Mowalola",
-      "project": "Dirty Pop SS25",
-      "director": "Noah Dillon",
-      "production": "Lafour Studios",
-      "producer": "Chiara Lafour",
-      "role": "Production Manager",
-      "type": "Live",
-      "about": "A rave staged as a runway show, with Parris Goebel choreographing models in latex, Miss Sixty denim and Timberlands.",
-      "film": "https://vimeo.com/1021017545",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "production_designer": "Hannah Rose Stewart"
-      }
-    },
-    {
-      "id": "house-of-errors",
-      "year": "2026",
-      "client": "House of Errors",
-      "project": "Teshiga",
-      "director": "Tom Emmerson",
-      "production": "gwei.lo studios",
-      "producer": "",
-      "role": "Producer",
-      "type": "Fashion",
-      "about": "The Teshiga lookbook, shot on a timber plinth against orange carpet and an ochre backdrop.",
-      "film": "",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "4.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "5.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "6.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true,
-      "director_label": "Photographer",
-      "credits": {
-        "production_designer": "Naomi Field"
-      }
-    },
-    {
-      "id": "narma",
-      "year": "2024",
-      "client": "Narma",
-      "project": "SS25 Fashion Show",
-      "director": "",
-      "production": "gwei.lo studios",
-      "producer": "",
-      "role": "Producer",
-      "type": "Live",
-      "about": "Twenty models walking a gallery on Fitzroy Square, with creative direction from Eli Rezkallah.",
-      "film": "https://www.youtube.com/watch?v=__CoqfmApjs",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "production_designer": "Tasneem Elnayal"
-      }
-    },
-    {
-      "id": "ouai",
-      "year": "2026",
-      "client": "OUAI",
-      "project": "Battersea Power Station",
-      "director": "",
-      "production": "gwei.lo studios",
-      "producer": "Smera Kumar",
-      "role": "Fixer",
-      "type": "Live",
-      "about": "OUAI’s pop‑up was meant to open at King’s Cross until a permit fell through. We found Battersea Power Station and rebuilt it from scratch, open for five days, 15 to 19 July 2026.",
-      "film": "/static/img/ouai/film.mp4",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "filter_only": true
-    },
-    {
-      "id": "crystal-murray",
-      "year": "2024",
-      "client": "Crystal Murray",
-      "project": "Starmaniak",
-      "director": "Charlotte Wales",
-      "production": "Colors",
-      "producer": "Ersan Beskardes",
-      "role": "Production Manager",
-      "type": "Music",
-      "about": "Two days on the streets of Kentish Town with a girl gang, a kids gang, a granny, a butcher and a stunt.",
-      "film": "https://www.youtube.com/watch?v=0rwa1pss1ZM",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "dp": "Jake Scott",
-        "production_designer": "Elena Isolini",
-        "first_ad": "Ali Copland",
-        "stylist": "Stephy Galvani"
-      }
-    },
-    {
-      "id": "camperlab",
-      "year": "2024",
-      "client": "Camperlab",
-      "project": "AW24",
-      "director": "Jordan Hemingway",
-      "production": "Lafour Studios",
-      "producer": "Chiara Lafour",
-      "role": "Production Manager",
-      "type": "Fashion",
-      "about": "Sven Marquardt, Duckwrth, Inge Grognard and Raya Martigny against hand‑painted backdrops, all in one day.",
-      "film": "https://vimeo.com/1017198658",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "dp": "Jake Scott",
-        "first_ad": "Jack Meredith",
-        "stylist": "George Krakowiak"
-      }
-    },
-    {
-      "id": "alexa-chung",
-      "year": "2024",
-      "client": "Alexa Chung",
-      "project": "Interview Magazine, Winter 24",
-      "director": "Ladislav Kyllar",
-      "production": "Interview Magazine",
-      "producer": "",
-      "role": "Production Manager",
-      "type": "Editorial",
-      "about": "The Winter 2024 cover story, shot by Ladislav Kyllar and styled by America Korban.",
-      "film": "",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "stylist": "America Korban"
-      },
-      "director_label": "Photographer"
-    },
-    {
-      "id": "jungle-gap",
-      "year": "2023",
-      "client": "Jungle x Gap",
-      "project": "Linen Moves",
-      "director": "Charlie Di Placido",
-      "production": "Contentus Maximus",
-      "producer": "Mathew Craig",
-      "role": "Production Manager",
-      "type": "Commercial",
-      "about": "Tyla takes on Jungle’s “Back on 74” in Gap linen, in one‑take routines choreographed by Shay Latukolan.",
-      "film": "https://www.youtube.com/watch?v=8unVMB-LoT8",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "feature": true,
-      "feature_y": 0.5,
-      "credits": {
-        "talent": "Tyla"
-      }
-    },
-    {
-      "id": "glendronach",
-      "year": "2024",
-      "client": "GlenDronach",
-      "project": "Raise Expectations",
-      "director": "Rankin",
-      "production": "Rankin",
-      "producer": "Chantal Gold",
-      "role": "Production Manager",
-      "type": "Commercial",
-      "about": "What’s a flamenco dancer doing in the Scottish Highlands in February? The whisky is aged in sherry casks from Andalucía, so we brought a bit of Andalucía to the distillery.",
-      "film": "https://vimeo.com/995021868",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "agency": "Southpaw",
-        "dp": "Tony Miller",
-        "first_ad": "Elaine Mackenzie"
-      }
-    },
-    {
-      "id": "ottolinger-puma",
-      "year": "2023",
-      "client": "Ottolinger x Puma",
-      "project": "Campaign",
-      "director": "Daniel Sannwald",
-      "production": "Lafour Studios",
-      "producer": "Chiara Lafour",
-      "role": "Production Manager",
-      "type": "Fashion",
-      "about": "Eartheater in Ottolinger x Puma, directed by Daniel Sannwald.",
-      "film": "/static/img/ottolinger-puma/film.mp4",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "dp": "Jeremy Valender",
-        "production_designer": "Tom Schneider",
-        "first_ad": "Ali Copland"
-      }
-    },
-    {
-      "id": "moncler-adidas",
-      "year": "2023",
-      "client": "Moncler x adidas Originals",
-      "project": "The Art of Explorers",
-      "director": "Hanna Moon",
-      "production": "Lafour Studios",
-      "producer": "Chiara Lafour",
-      "role": "Production Manager",
-      "type": "Fashion",
-      "about": "AI‑generated explorers turned into one‑off sculptures by artists, then photographed by Hanna Moon.",
-      "film": "https://www.youtube.com/watch?v=7nDpzOp_CiE",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "agency": "WeSayHi",
-        "dp": "Jeremy Valender"
-      },
-      "director_label": "Photographer"
-    },
-    {
-      "id": "fred-again",
-      "year": "2023",
-      "client": "Fred again..",
-      "project": "Rooftop Live, London",
-      "director": "Loose",
-      "production": "Concoct",
-      "producer": "",
-      "role": "Producer",
-      "type": "Live",
-      "about": "A sunset set for friends on the roof of Arun, who helps put Fred's shows together, full of unreleased IDs.",
-      "film": "https://vimeo.com/995342534",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true
-    },
-    {
-      "id": "dave-stormzy",
-      "year": "2021",
-      "client": "Dave ft. Stormzy",
-      "project": "Clash",
-      "director": "Edem Wornoo",
-      "production": "Lowkey Films",
-      "producer": "",
-      "role": "Producer",
-      "type": "Music",
-      "about": "Shot at Aston Martin's factory and Silverstone Circuit, for a track that reached No. 2 in the UK.",
-      "film": "https://www.youtube.com/watch?v=oFqVvjq6BGM",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "dp": "Ahmet Husseyn",
-        "first_ad": "Ty Hack",
-        "stylist": "Holly Macdonald"
-      }
-    },
-    {
-      "id": "fred-again-rumble",
-      "year": "2023",
-      "client": "Skrillex, Fred again.. & Flowdan",
-      "project": "Rumble",
-      "director": "Manu Cossu",
-      "production": "Iconoclast",
-      "producer": "Ersan Beskardes",
-      "role": "Production Manager",
-      "type": "Music",
-      "about": "Skrillex, Fred again.. and Flowdan, shot in real crowds at their live shows.",
-      "film": "https://www.youtube.com/watch?v=i8Vgo5S-_NM",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "feature": true,
-      "feature_y": 0.5
-    },
-    {
-      "id": "cp-company-kano",
-      "year": "2023",
-      "client": "C.P. Company x Kano",
-      "project": "Metropolis",
-      "director": "Raw Tape",
-      "production": "Bullion Productions",
-      "producer": "Jack Filtness",
-      "role": "Production Manager",
-      "type": "Commercial",
-      "about": "Kano fronting C.P. Company’s Metropolis collection with Flannels, shot between London and Italy.",
-      "film": "/static/img/cp-company-kano/film.mp4",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true
-    },
-    {
-      "id": "moncler-alicia-keys",
-      "year": "2023",
-      "client": "Moncler x Alicia Keys",
-      "project": "The Art of Genius",
-      "director": "Ibrahem Hasan",
-      "production": "Lafour Studios",
-      "producer": "Chiara Lafour",
-      "role": "Production Manager",
-      "type": "Fashion",
-      "about": "Alicia Keys on piano with Cleo Sol and Little Simz, in front of 10,000 guests at Olympia.",
-      "film": "",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true,
-      "credits": {
-        "agency": "WeSayHi",
-        "dp": "Alexander Ingham Brooke",
-        "first_ad": "Clara Paris"
-      }
-    },
-    {
-      "id": "aston-martin",
-      "year": "2022",
-      "client": "Aston Martin",
-      "project": "Valkyrie, Impossible Driven",
-      "director": "",
-      "production": "Kode Media",
-      "producer": "Ersan Beskardes",
-      "role": "Production Manager",
-      "type": "Commercial",
-      "about": "An F1 car for the road, developed with Red Bull Racing’s Adrian Newey.",
-      "film": "",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true
-    },
-    {
-      "id": "loyle-carner",
-      "year": "2022",
-      "client": "Loyle Carner",
-      "project": "Nobody Knows (Ladas Road)",
-      "director": "Uncanny",
-      "production": "Bullion Productions",
-      "producer": "Joel Spencer",
-      "role": "Production Manager",
-      "type": "Music",
-      "about": "A single take, shot on infrared, about identity and growing up mixed race.",
-      "film": "https://www.youtube.com/watch?v=kaDgT7w4dEg",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "portrait"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true,
-      "feature_in": [
-        "Music"
-      ],
-      "feature_y": 0.5
-    },
-    {
-      "id": "fred-again-tour",
-      "year": "2023",
-      "client": "Fred again..",
-      "project": "Tour Again...",
-      "director": "Ethan and Tom",
-      "production": "Loose It",
-      "producer": "",
-      "role": "Producer",
-      "type": "Live",
-      "about": "Visuals for the autumn 2023 headline run, including four nights at Alexandra Palace and two at the Zénith in Paris.",
-      "film": "",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "portrait"
-        }
-      ],
-      "preview": true
-    },
-    {
-      "id": "j-hus",
-      "year": "2023",
-      "client": "J Hus",
-      "project": "It's Crazy",
-      "director": "Taz Tron Delix",
-      "production": "Compulsory",
-      "producer": "Henry Cristerna",
-      "role": "Production Manager",
-      "type": "Music",
-      "about": "J Hus’s comeback single, with car park crowds, riot police, smoke and a wrecked car.",
-      "film": "https://www.youtube.com/watch?v=xnKbJwGjXAQ",
-      "gallery": [
-        {
-          "src": "1.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "2.jpg",
-          "shape": "landscape"
-        },
-        {
-          "src": "3.jpg",
-          "shape": "landscape"
-        }
-      ],
-      "preview": true
+     "src": "3.jpg",
+     "shape": "landscape"
     }
-  ],
-  "other_credits": [
+   ],
+   "preview": false,
+   "feature": true,
+   "feature_y": 0.4,
+   "credits": {
+    "agency": "ATTTD Studios",
+    "dp": "Sam Hooper",
+    "production_designer": "Julia Dias",
+    "first_ad": "Paul McCann",
+    "stylist": "Chris Brown"
+   }
+  },
+  {
+   "id": "skepta-pandoras-box",
+   "year": "2026",
+   "client": "Skepta",
+   "project": "Pandora's Box",
+   "director": "Hugh Mulhern",
+   "production": "Object & Animal",
+   "producer": "Harvey Moore",
+   "role": "Production Manager",
+   "type": "Music",
+   "about": "We were in Peckham Liberal Club from 8am, filling it with snooker players, dancers and two blokes mid‑argument. Then Skepta walks in, and it’s just him, a mirror and a nod to La Haine, with six rolls of 16mm to catch it on.",
+   "film": "https://vimeo.com/1244851636",
+   "gallery": [
     {
-      "year": "2026",
-      "client": "Nike",
-      "project": "SP27 ft. Alcaraz, Haaland, Putellas",
-      "director": "Vivian Kimm, Collier Schorr",
-      "production": "Farago Projects",
-      "role": "Production Manager",
-      "type": "Commercial"
+     "src": "1.jpg",
+     "shape": "landscape"
     },
     {
-      "year": "2026",
-      "client": "Ocado",
-      "project": "You Deserve Everything",
-      "director": "Daniel Liakh",
-      "production": "Uncommon Studio",
-      "role": "Production Manager",
-      "type": "Commercial"
+     "src": "2.jpg",
+     "shape": "landscape"
     },
     {
-      "year": "2026",
-      "client": "Atlassian x Williams F1",
-      "project": "Campaign",
-      "director": "StillKidz",
-      "production": "Strike Anywhere",
-      "role": "Production Manager",
-      "type": "Commercial"
-    },
-    {
-      "year": "2025",
-      "client": "Arsenal",
-      "project": "The Pulse Within Our Club",
-      "director": "Savannah Setten",
-      "production": "Iconoclast",
-      "role": "Production Manager",
-      "type": "Commercial"
-    },
-    {
-      "year": "2024",
-      "client": "Coldplay",
-      "project": "Music promo",
-      "director": "",
-      "production": "Somesuch",
-      "role": "Production Manager",
-      "type": "Music"
-    },
-    {
-      "year": "2022",
-      "client": "Apple",
-      "project": "Commercial",
-      "director": "",
-      "production": "Somesuch",
-      "role": "Production Manager",
-      "type": "Commercial"
-    },
-    {
-      "year": "2023",
-      "client": "Eartheater",
-      "project": "Pure Smile Snake Venom",
-      "director": "Daniel Sannwald",
-      "production": "Lafour Studios",
-      "role": "Production Manager",
-      "type": "Music"
+     "src": "3.jpg",
+     "shape": "landscape"
     }
-  ],
-  "ga_id": "G-J1HWFG3GM9"
+   ],
+   "preview": true,
+   "feature_in": [
+    "Music"
+   ],
+   "credits": {
+    "dp": "Elliot Holbrow",
+    "production_designer": "Julia Dias",
+    "first_ad": "Ali Copland",
+    "stylist": "Jake Hunte"
+   }
+  },
+  {
+   "id": "nike-pnp",
+   "year": "2026",
+   "client": "Nike London x PNP",
+   "project": "Campaign",
+   "director": "Blackwall",
+   "production": "Untold Studios",
+   "producer": "Freddie Barrass",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "Shot on the top floor of the Truman Brewery, with the crew, the set and a Scorpio crane all going up in one tiny goods lift.",
+   "film": "https://vimeo.com/1253859577",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "4.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "5.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "6.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "agency": "Pastdown",
+    "dp": "Spike Morris",
+    "production_designer": "Wyndham Harris",
+    "first_ad": "Jack Green",
+    "stylist": "Zakir Khan"
+   }
+  },
+  {
+   "id": "atlassian-williams",
+   "year": "2026",
+   "client": "Atlassian x Williams F1",
+   "project": "The Fastest Way Forward",
+   "director": "StillKidz",
+   "production": "Strike Anywhere",
+   "producer": "Sam Murray",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "Atlassian's film for its technology partnership with Williams Racing, built around the split‑second calls made on track and the race history and data that inform them.",
+   "film": "https://www.youtube.com/watch?v=4WILUI4ymN4",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "dp": "Mike McMillin",
+    "first_ad": "Laura Carrion Del Pozo"
+   }
+  },
+  {
+   "id": "lucozade-aj",
+   "year": "2026",
+   "client": "Lucozade",
+   "project": "Fuelling AJ’s Fight",
+   "director": "Shamil Tanna",
+   "director_label": "Photographer",
+   "production": "Sticker Studios",
+   "producer": "Sam Page-Jones",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "Anthony Joshua ahead of his fight with Tyson Fury, with a real flame in his eye.",
+   "film": "",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "4.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": false,
+   "credits": {
+    "agency": "Dark Horses",
+    "talent": "Anthony Joshua",
+    "first_ad": "Gabriel O’Donohoe",
+    "stylist": "Pia Gloria"
+   }
+  },
+  {
+   "id": "jaeger-lecoultre",
+   "year": "2026",
+   "client": "Jaeger‑LeCoultre",
+   "project": "Master of Precision ft. Robert Pattinson",
+   "director": "Quentin Deronzier",
+   "production": "LaPac",
+   "producer": "Ersan Beskardes",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "The set was full of mirrors, which made every one of us a potential extra. So the whole crew came in black and disappeared, and Robert Pattinson got his first Jaeger‑LeCoultre campaign to himself.",
+   "film": "https://vimeo.com/1228351694",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "dp": "Simon Chaudoir",
+    "production_designer": "Sarah Asmail",
+    "first_ad": "Sacha Marden"
+   }
+  },
+  {
+   "id": "chanel-vogue",
+   "year": "2024",
+   "client": "Chanel x Vogue",
+   "project": "No.5 Drops",
+   "director": "Ebeneza Blanche",
+   "production": "Smuggler",
+   "producer": "Sidney Arthur",
+   "role": "Production Manager",
+   "type": "Fashion",
+   "about": "Six cast and a fisheye lens in a padded cream room, made with Vogue for the N°5 L’Eau Drop.",
+   "film": "https://vimeo.com/993167846",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "agency": "Condé Nast",
+    "talent": "Luka Sabbat, Phoebe Tonkin",
+    "dp": "Sam Meyer",
+    "production_designer": "Zach Apo‑Tsang",
+    "first_ad": "Tom Wynborne",
+    "stylist": "Makram Bitar"
+   }
+  },
+  {
+   "id": "levis-mclaren",
+   "year": "2024",
+   "client": "Levi’s x McLaren Racing",
+   "project": "Campaign Stills",
+   "director": "Liam MacRae",
+   "production": "Lafour Studios",
+   "producer": "Chiara Lafour",
+   "role": "Production Manager",
+   "type": "Fashion",
+   "about": "Levi’s does 1980s McLaren, shot at the McLaren Technology Centre in Woking.",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "film": "",
+   "credits": {
+    "dp": "Gilles O’Kane",
+    "production_designer": "James Middleton",
+    "first_ad": "Chris Malin",
+    "stylist": "Brian Boa"
+   }
+  },
+  {
+   "id": "adidas-originals-sport",
+   "year": "2026",
+   "client": "adidas Originals",
+   "project": "Work It ft. Tate McRae",
+   "director": "Alana O’Herlihy",
+   "production": "GentleForces",
+   "producer": "",
+   "role": "Producer",
+   "type": "Fashion",
+   "about": "Tate McRae, Emilia Mernes and volleyball player Harper Murray launching Originals Sport.",
+   "film": "https://vimeo.com/1215514075",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true,
+   "feature": true,
+   "feature_y": 0.5
+  },
+  {
+   "id": "levis-mclaren-film",
+   "year": "2024",
+   "client": "Levi’s x McLaren Racing",
+   "project": "Pit Stop",
+   "director": "Liam MacRae",
+   "production": "Lafour Studios",
+   "producer": "Chiara Lafour",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "A pit stop crew in head‑to‑toe Levi’s denim, filmed at McLaren HQ in three hours.",
+   "film": "https://vimeo.com/979999825/7395f63d93",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true,
+   "feature": true,
+   "feature_y": 0.5,
+   "credits": {
+    "dp": "Gilles O’Kane",
+    "production_designer": "James Middleton",
+    "first_ad": "Chris Malin",
+    "stylist": "Brian Boa"
+   }
+  },
+  {
+   "id": "burberry-blush",
+   "year": "2025",
+   "client": "Burberry",
+   "project": "What Makes You Blush?",
+   "director": "Jackson Forsythe",
+   "production": "Jook Studio",
+   "producer": "",
+   "role": "Producer",
+   "type": "Fashion",
+   "about": "A blush made to last whatever the weather, so we took it to Richmond Park in late October.",
+   "film": "https://vimeo.com/1151664556/bcbfe48085",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "agency": "MA+ Group",
+    "dp": "Jack Reynolds",
+    "first_ad": "Danny Rumbelow",
+    "stylist": "Edward Firth"
+   }
+  },
+  {
+   "id": "corteiz-new-era",
+   "year": "2026",
+   "client": "Corteiz x New Era",
+   "project": "Campaign",
+   "director": "Gabriel Moses",
+   "production": "gwei.lo studios",
+   "producer": "Rowan Mackintosh",
+   "role": "EP, Service",
+   "type": "Fashion",
+   "about": "Novelist reworks Bashy’s 2009 “Black Boys” for the return of grime’s “angry eyes” fitted.",
+   "film": "https://vimeo.com/1186328719",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "talent": "Novelist",
+    "dp": "Chris Ripley",
+    "production_designer": "Julia Dias",
+    "first_ad": "Billy French",
+    "stylist": "Javel"
+   }
+  },
+  {
+   "id": "primark",
+   "year": "2026",
+   "client": "Primark",
+   "project": "Shockingly Chic",
+   "director": "Folkert Verdoorn",
+   "production": "Magna Studios",
+   "producer": "Maya Dufeu",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "It starts like every perfume ad you’ve ever seen: helicopters, horses, someone looking moody on a beach. We took it to Cape Town and had people on the sand from 4am to make it look as expensive as possible. Then you find out every look is £12.",
+   "film": "https://vimeo.com/1178562452",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "stylist": "Lorna McGee"
+   }
+  },
+  {
+   "id": "gentle-monster",
+   "year": "2025",
+   "client": "Gentle Monster",
+   "project": "Bouquet Collection ft. FKA twigs",
+   "director": "Jordan Hemingway",
+   "production": "Object & Animal",
+   "producer": "Rowan Mackintosh",
+   "role": "Production Manager",
+   "type": "Fashion",
+   "about": "The job was a giant jungle greenhouse, and we were building it in the depths of winter. A cold snap came in, so the evenings went on trying to keep the plants alive long enough for FKA twigs and Jordan Hemingway to film a bud coming into bloom. It was a challenge with a great team, and a highlight of my year.",
+   "film": "https://vimeo.com/1156141653",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "dp": "Alex Barber",
+    "production_designer": "Joseph Bennett",
+    "first_ad": "Ty Hack",
+    "stylist": "Billy Lobos"
+   }
+  },
+  {
+   "id": "nike-styleby",
+   "year": "2024",
+   "client": "Nike",
+   "project": "StyleBy",
+   "director": "Leo & Suzie",
+   "production": "MOX London",
+   "producer": "",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "Holiday 24 for EMEA. Six talents styling Shox TL and Vomero 5 across a stadium, a track and the street.",
+   "film": "https://vimeo.com/1048573758",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true
+  },
+  {
+   "id": "fka-twigs",
+   "year": "2025",
+   "client": "FKA twigs",
+   "project": "Eusexua",
+   "director": "Éamonn Zeel Freel",
+   "production": "gwei.lo studios",
+   "producer": "",
+   "role": "Producer",
+   "type": "Music",
+   "about": "ASMR at 9am and a rave after lunch, all in one Hackney Wick unit for the Eusexua rollout.",
+   "film": "https://vimeo.com/1114208798",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "dp": "Marti Guiver",
+    "first_ad": "Freddie Wright",
+    "stylist": "Georgia Pendlebury"
+   }
+  },
+  {
+   "id": "nike-tech",
+   "year": "2024",
+   "client": "Nike",
+   "project": "Tech",
+   "director": "Uncanny",
+   "production": "MOX",
+   "producer": "Ersan Beskardes",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "A hooded crowd in Nike Tech, turned into moving blocks of colour by Uncanny.",
+   "film": "https://vimeo.com/1021007516",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true,
+   "feature": true,
+   "feature_y": 0.5,
+   "credits": {
+    "dp": "João de Botelho",
+    "production_designer": "Samuel Overs",
+    "first_ad": "Rose Lucas",
+    "stylist": "Mathew Josephs"
+   }
+  },
+  {
+   "id": "adidas-korea",
+   "year": "2024",
+   "client": "adidas Korea",
+   "project": "Under Pressure",
+   "director": "Woogie Kim",
+   "production": "Jook Studio",
+   "producer": "Jackson Forsythe",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "Son Heung‑min in the F50, adidas’s speed boot, at The Hive in north London.",
+   "film": "https://vimeo.com/1221094469",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "agency": "Mother",
+    "talent": "Son Heung‑min",
+    "dp": "Hyunwoo Nam",
+    "production_designer": "James Middleton",
+    "first_ad": "Ali Copland"
+   }
+  },
+  {
+   "id": "axel-arigato",
+   "year": "2025",
+   "client": "Axel Arigato",
+   "project": "Eris",
+   "director": "Juana Wein",
+   "production": "Jook Studio",
+   "producer": "Jackson Forsythe",
+   "role": "Production Manager",
+   "type": "Fashion",
+   "about": "Bea, Camille Jansen and Ana Roxanne, each in their own “psychological green room” with sculptures by Jon Buck.",
+   "film": "https://vimeo.com/1114212176",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "dp": "Jake Hunter",
+    "production_designer": "Julia Dias",
+    "first_ad": "George Cassavetti",
+    "stylist": "Karolina Brown"
+   }
+  },
+  {
+   "id": "bvlgari-yung",
+   "year": "2024",
+   "client": "Yung x Bvlgari",
+   "project": "New Gen",
+   "director": "Candice Lo",
+   "production": "Academy Films",
+   "producer": "",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "Four 30‑second portraits of young creatives for Bvlgari, plus a gameshow.",
+   "film": "https://vimeo.com/980502891",
+   "gallery": [],
+   "preview": true,
+   "credits": {
+    "dp": "Rui Jiang Ong",
+    "first_ad": "Keerthana Rajakulasingam",
+    "stylist": "Saif Hid"
+   }
+  },
+  {
+   "id": "mowalola",
+   "year": "2024",
+   "client": "Mowalola",
+   "project": "Dirty Pop SS25",
+   "director": "Noah Dillon",
+   "production": "Lafour Studios",
+   "producer": "Chiara Lafour",
+   "role": "Production Manager",
+   "type": "Live",
+   "about": "A rave staged as a runway show, with Parris Goebel choreographing models in latex, Miss Sixty denim and Timberlands.",
+   "film": "https://vimeo.com/1021017545",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "production_designer": "Hannah Rose Stewart"
+   }
+  },
+  {
+   "id": "house-of-errors",
+   "year": "2026",
+   "client": "House of Errors",
+   "project": "Teshiga",
+   "director": "Tom Emmerson",
+   "production": "gwei.lo studios",
+   "producer": "",
+   "role": "Producer",
+   "type": "Fashion",
+   "about": "The Teshiga lookbook, shot on a timber plinth against orange carpet and an ochre backdrop.",
+   "film": "",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "4.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "5.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "6.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true,
+   "director_label": "Photographer",
+   "credits": {
+    "production_designer": "Naomi Field"
+   }
+  },
+  {
+   "id": "narma",
+   "year": "2024",
+   "client": "Narma",
+   "project": "SS25 Fashion Show",
+   "director": "",
+   "production": "gwei.lo studios",
+   "producer": "",
+   "role": "Producer",
+   "type": "Live",
+   "about": "Twenty models walking a gallery on Fitzroy Square, with creative direction from Eli Rezkallah.",
+   "film": "https://www.youtube.com/watch?v=__CoqfmApjs",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "production_designer": "Tasneem Elnayal"
+   }
+  },
+  {
+   "id": "ouai",
+   "year": "2026",
+   "client": "OUAI",
+   "project": "Battersea Power Station",
+   "director": "",
+   "production": "gwei.lo studios",
+   "producer": "Smera Kumar",
+   "role": "Fixer",
+   "type": "Live",
+   "about": "OUAI’s pop‑up was meant to open at King’s Cross until a permit fell through. We found Battersea Power Station and rebuilt it from scratch, open for five days, 15 to 19 July 2026.",
+   "film": "/static/img/ouai/film.mp4",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "filter_only": true
+  },
+  {
+   "id": "crystal-murray",
+   "year": "2024",
+   "client": "Crystal Murray",
+   "project": "Starmaniak",
+   "director": "Charlotte Wales",
+   "production": "Colors",
+   "producer": "Ersan Beskardes",
+   "role": "Production Manager",
+   "type": "Music",
+   "about": "Two days on the streets of Kentish Town with a girl gang, a kids gang, a granny, a butcher and a stunt.",
+   "film": "https://www.youtube.com/watch?v=0rwa1pss1ZM",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "dp": "Jake Scott",
+    "production_designer": "Elena Isolini",
+    "first_ad": "Ali Copland",
+    "stylist": "Stephy Galvani"
+   }
+  },
+  {
+   "id": "camperlab",
+   "year": "2024",
+   "client": "Camperlab",
+   "project": "AW24",
+   "director": "Jordan Hemingway",
+   "production": "Lafour Studios",
+   "producer": "Chiara Lafour",
+   "role": "Production Manager",
+   "type": "Fashion",
+   "about": "Sven Marquardt, Duckwrth, Inge Grognard and Raya Martigny against hand‑painted backdrops, all in one day.",
+   "film": "https://vimeo.com/1017198658",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "dp": "Jake Scott",
+    "first_ad": "Jack Meredith",
+    "stylist": "George Krakowiak"
+   }
+  },
+  {
+   "id": "alexa-chung",
+   "year": "2024",
+   "client": "Alexa Chung",
+   "project": "Interview Magazine, Winter 24",
+   "director": "Ladislav Kyllar",
+   "production": "Interview Magazine",
+   "producer": "",
+   "role": "Production Manager",
+   "type": "Editorial",
+   "about": "The Winter 2024 cover story, shot by Ladislav Kyllar and styled by America Korban.",
+   "film": "",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "stylist": "America Korban"
+   },
+   "director_label": "Photographer"
+  },
+  {
+   "id": "jungle-gap",
+   "year": "2023",
+   "client": "Jungle x Gap",
+   "project": "Linen Moves",
+   "director": "Charlie Di Placido",
+   "production": "Contentus Maximus",
+   "producer": "Mathew Craig",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "Tyla takes on Jungle’s “Back on 74” in Gap linen, in one‑take routines choreographed by Shay Latukolan.",
+   "film": "https://www.youtube.com/watch?v=8unVMB-LoT8",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "feature": true,
+   "feature_y": 0.5,
+   "credits": {
+    "talent": "Tyla"
+   }
+  },
+  {
+   "id": "glendronach",
+   "year": "2024",
+   "client": "GlenDronach",
+   "project": "Raise Expectations",
+   "director": "Rankin",
+   "production": "Rankin",
+   "producer": "Chantal Gold",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "What’s a flamenco dancer doing in the Scottish Highlands in February? The whisky is aged in sherry casks from Andalucía, so we brought a bit of Andalucía to the distillery.",
+   "film": "https://vimeo.com/995021868",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "agency": "Southpaw",
+    "dp": "Tony Miller",
+    "first_ad": "Elaine Mackenzie"
+   }
+  },
+  {
+   "id": "ottolinger-puma",
+   "year": "2023",
+   "client": "Ottolinger x Puma",
+   "project": "Campaign",
+   "director": "Daniel Sannwald",
+   "production": "Lafour Studios",
+   "producer": "Chiara Lafour",
+   "role": "Production Manager",
+   "type": "Fashion",
+   "about": "Eartheater in Ottolinger x Puma, directed by Daniel Sannwald.",
+   "film": "/static/img/ottolinger-puma/film.mp4",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "dp": "Jeremy Valender",
+    "production_designer": "Tom Schneider",
+    "first_ad": "Ali Copland"
+   }
+  },
+  {
+   "id": "moncler-adidas",
+   "year": "2023",
+   "client": "Moncler x adidas Originals",
+   "project": "The Art of Explorers",
+   "director": "Hanna Moon",
+   "production": "Lafour Studios",
+   "producer": "Chiara Lafour",
+   "role": "Production Manager",
+   "type": "Fashion",
+   "about": "AI‑generated explorers turned into one‑off sculptures by artists, then photographed by Hanna Moon.",
+   "film": "https://www.youtube.com/watch?v=7nDpzOp_CiE",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "agency": "WeSayHi",
+    "dp": "Jeremy Valender"
+   },
+   "director_label": "Photographer"
+  },
+  {
+   "id": "fred-again",
+   "year": "2023",
+   "client": "Fred again..",
+   "project": "Rooftop Live, London",
+   "director": "Loose",
+   "production": "Concoct",
+   "producer": "",
+   "role": "Producer",
+   "type": "Live",
+   "about": "A sunset set for friends on the roof of Arun, who helps put Fred's shows together, full of unreleased IDs.",
+   "film": "https://vimeo.com/995342534",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true
+  },
+  {
+   "id": "dave-stormzy",
+   "year": "2021",
+   "client": "Dave ft. Stormzy",
+   "project": "Clash",
+   "director": "Edem Wornoo",
+   "production": "Lowkey Films",
+   "producer": "",
+   "role": "Producer",
+   "type": "Music",
+   "about": "Shot at Aston Martin's factory and Silverstone Circuit, for a track that reached No. 2 in the UK.",
+   "film": "https://www.youtube.com/watch?v=oFqVvjq6BGM",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "dp": "Ahmet Husseyn",
+    "first_ad": "Ty Hack",
+    "stylist": "Holly Macdonald"
+   }
+  },
+  {
+   "id": "fred-again-rumble",
+   "year": "2023",
+   "client": "Skrillex, Fred again.. & Flowdan",
+   "project": "Rumble",
+   "director": "Manu Cossu",
+   "production": "Iconoclast",
+   "producer": "Ersan Beskardes",
+   "role": "Production Manager",
+   "type": "Music",
+   "about": "Skrillex, Fred again.. and Flowdan, shot in real crowds at their live shows.",
+   "film": "https://www.youtube.com/watch?v=i8Vgo5S-_NM",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "feature": true,
+   "feature_y": 0.5
+  },
+  {
+   "id": "cp-company-kano",
+   "year": "2023",
+   "client": "C.P. Company x Kano",
+   "project": "Metropolis",
+   "director": "Raw Tape",
+   "production": "Bullion Productions",
+   "producer": "Jack Filtness",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "Kano fronting C.P. Company’s Metropolis collection with Flannels, shot between London and Italy.",
+   "film": "/static/img/cp-company-kano/film.mp4",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true
+  },
+  {
+   "id": "moncler-alicia-keys",
+   "year": "2023",
+   "client": "Moncler x Alicia Keys",
+   "project": "The Art of Genius",
+   "director": "Ibrahem Hasan",
+   "production": "Lafour Studios",
+   "producer": "Chiara Lafour",
+   "role": "Production Manager",
+   "type": "Fashion",
+   "about": "Alicia Keys on piano with Cleo Sol and Little Simz, in front of 10,000 guests at Olympia.",
+   "film": "",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true,
+   "credits": {
+    "agency": "WeSayHi",
+    "dp": "Alexander Ingham Brooke",
+    "first_ad": "Clara Paris"
+   }
+  },
+  {
+   "id": "aston-martin",
+   "year": "2022",
+   "client": "Aston Martin",
+   "project": "Valkyrie, Impossible Driven",
+   "director": "",
+   "production": "Kode Media",
+   "producer": "Ersan Beskardes",
+   "role": "Production Manager",
+   "type": "Commercial",
+   "about": "An F1 car for the road, developed with Red Bull Racing’s Adrian Newey.",
+   "film": "",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true
+  },
+  {
+   "id": "loyle-carner",
+   "year": "2022",
+   "client": "Loyle Carner",
+   "project": "Nobody Knows (Ladas Road)",
+   "director": "Uncanny",
+   "production": "Bullion Productions",
+   "producer": "Joel Spencer",
+   "role": "Production Manager",
+   "type": "Music",
+   "about": "A single take, shot on infrared, about identity and growing up mixed race.",
+   "film": "https://www.youtube.com/watch?v=kaDgT7w4dEg",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "portrait"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true,
+   "feature_in": [
+    "Music"
+   ],
+   "feature_y": 0.5
+  },
+  {
+   "id": "fred-again-tour",
+   "year": "2023",
+   "client": "Fred again..",
+   "project": "Tour Again...",
+   "director": "Ethan and Tom",
+   "production": "Loose It",
+   "producer": "",
+   "role": "Producer",
+   "type": "Live",
+   "about": "Visuals for the autumn 2023 headline run, including four nights at Alexandra Palace and two at the Zénith in Paris.",
+   "film": "",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "portrait"
+    }
+   ],
+   "preview": true
+  },
+  {
+   "id": "j-hus",
+   "year": "2023",
+   "client": "J Hus",
+   "project": "It's Crazy",
+   "director": "Taz Tron Delix",
+   "production": "Compulsory",
+   "producer": "Henry Cristerna",
+   "role": "Production Manager",
+   "type": "Music",
+   "about": "J Hus’s comeback single, with car park crowds, riot police, smoke and a wrecked car.",
+   "film": "https://www.youtube.com/watch?v=xnKbJwGjXAQ",
+   "gallery": [
+    {
+     "src": "1.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "2.jpg",
+     "shape": "landscape"
+    },
+    {
+     "src": "3.jpg",
+     "shape": "landscape"
+    }
+   ],
+   "preview": true
+  }
+ ],
+ "other_credits": [
+  {
+   "year": "2026",
+   "client": "Nike",
+   "project": "SP27 ft. Alcaraz, Haaland, Putellas",
+   "director": "Vivian Kimm, Collier Schorr",
+   "production": "Farago Projects",
+   "role": "Production Manager",
+   "type": "Commercial"
+  },
+  {
+   "year": "2026",
+   "client": "Ocado",
+   "project": "You Deserve Everything",
+   "director": "Daniel Liakh",
+   "production": "Uncommon Studio",
+   "role": "Production Manager",
+   "type": "Commercial"
+  },
+  {
+   "year": "2025",
+   "client": "Arsenal",
+   "project": "The Pulse Within Our Club",
+   "director": "Savannah Setten",
+   "production": "Iconoclast",
+   "role": "Production Manager",
+   "type": "Commercial"
+  },
+  {
+   "year": "2024",
+   "client": "Coldplay",
+   "project": "Music promo",
+   "director": "",
+   "production": "Somesuch",
+   "role": "Production Manager",
+   "type": "Music"
+  },
+  {
+   "year": "2022",
+   "client": "Apple",
+   "project": "Commercial",
+   "director": "",
+   "production": "Somesuch",
+   "role": "Production Manager",
+   "type": "Commercial"
+  },
+  {
+   "year": "2023",
+   "client": "Eartheater",
+   "project": "Pure Smile Snake Venom",
+   "director": "Daniel Sannwald",
+   "production": "Lafour Studios",
+   "role": "Production Manager",
+   "type": "Music"
+  }
+ ],
+ "ga_id": "G-J1HWFG3GM9"
 }

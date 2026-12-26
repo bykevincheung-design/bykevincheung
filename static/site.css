@@ -582,3 +582,7 @@ html.intro .reel-v, html.intro .reel::after { clip-path: inset(var(--t) var(--s)
 .stk { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; --w: clamp(112px, 15vw, 230px); }
 .stk img { position: absolute; left: 50%; top: 50%; width: var(--w); height: calc(var(--w) * 1.25); margin: calc(var(--w) * -.625) 0 0 calc(var(--w) * -.5); object-fit: cover; visibility: hidden; will-change: transform; }
 .stk span { position: absolute; top: 50%; color: var(--ink); font-weight: 800; font-variation-settings: 'wdth' 125; text-transform: uppercase; font-size: clamp(20px, 4.4vw, 72px); line-height: 1; letter-spacing: -.03em; visibility: hidden; }
+
+/* Size a campaign title by its longest word (--ch, worked out in build.py), so names like GlenDronach never run off the screen */
+.job-page .job-title { font-size: min(clamp(56px, 12vw, 200px), calc((min(100vw, 1360px) - 64px) / (var(--ch, 8) * .92))); }
+@media (max-width: 700px) { .job-page .job-title { font-size: min(56px, calc((100vw - 32px) / (var(--ch, 8) * .92))); } }

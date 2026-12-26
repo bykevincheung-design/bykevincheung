@@ -561,7 +561,7 @@ var Decode = (function () {
     el.setAttribute('aria-label', text.trim());
     el.textContent = '';
     var out = [];
-    text.split(/(\s+)/).forEach(function (word) {
+    (text.match(/\s+|[^\s-]*-|[^\s-]+/g) || []).forEach(function (word) {   // words, and after a hyphen, so Jaeger-LeCoultre can wrap
       if (!word) return;
       if (/^\s+$/.test(word)) { el.appendChild(document.createTextNode(' ')); return; }
       var wr = document.createElement('span'); wr.className = 'wd'; wr.setAttribute('aria-hidden', 'true');
@@ -632,9 +632,14 @@ var Decode = (function () {
   var L = document.createElement('span'), R = document.createElement('span');
   L.textContent = 'Kevin'; R.textContent = 'Cheung'; box.appendChild(L); box.appendChild(R);
   reel.appendChild(box);
+  // hold the reel on its first frame until the stills burst, so the opening shot is seen in full
+  var v = reel.querySelector('.reel-v'), rolling = false;
+  if (v) { v.pause(); if (v.readyState) v.currentTime = 0; }
+  function roll() { if (v && !rolling) { rolling = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
 
   function finish() {
     if (over) return; over = true;
+    roll();
     if (tl) tl.kill();
     root.classList.remove('intro');
     [reel, name, role].forEach(function (el) { ['--t', '--s', 'opacity', 'visibility', 'transform', 'translate', 'rotate', 'scale', 'clip-path'].forEach(function (p) { el.style.removeProperty(p); }); });
@@ -655,6 +660,7 @@ var Decode = (function () {
       .fromTo(ims, { autoAlpha: 0 }, { autoAlpha: 1, duration: .05, stagger: .1, ease: 'none' }, .05)
       .fromTo(ims, { scale: 1.16, x: 0, y: 0, rotation: function (i) { return tilt[i % 7]; } }, { scale: 1, duration: .22, stagger: .1 }, .05)
       .addLabel('open', .95)
+      .call(roll, null, 'open')
       .to(ims, { x: function (i) { return dir[i % 7][0] * (W / 2 + w) * 1.35; }, y: function (i) { return dir[i % 7][1] * (H / 2 + h) * 1.35; },
         rotation: function (i) { return tilt[i % 7] * 3; }, scale: 1.2, duration: .7, stagger: .012, ease: 'power2.in' }, 'open')
       .to(L, { x: -W * .25, autoAlpha: 0, duration: .4, ease: 'power2.in' }, 'open')
@@ -755,12 +761,9 @@ var Decode = (function () {
 (function () {
   var v = document.querySelector('.reel-v');
   if (!v) return;
-  // starts at the second shot (#t=1.28 in the file address); this covers browsers that ignore that
-  function skipFirst() { if (v.currentTime < 1.2) v.currentTime = 1.28; }
-  if (v.readyState) skipFirst(); else v.addEventListener('loadedmetadata', skipFirst, { once: true });
   if (!('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+    es.forEach(function (e) { if (document.documentElement.classList.contains('intro')) return; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
   }).observe(v);
 })();
 
